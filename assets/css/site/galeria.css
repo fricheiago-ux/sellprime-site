@@ -38,7 +38,8 @@
 .fp__btn:focus-visible,.fp__limpar:focus-visible,.gav__fechar:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .fp__seta{width:10px;height:8px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--mo-base) var(--ease)}
 .fp__btn[aria-expanded="true"] .fp__seta{transform:rotate(180deg)}
-.fp__ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.fp__ico{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ls--mini .ls__ico{width:18px;height:18px;stroke-width:1.6} /* ícones em todos os filtros e no Ordenar (pedido de 03/12/2026) */
 .fp__btn--mais{flex:none}
 .fp__conta{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:var(--radius-pill);background:var(--gold);color:var(--petrol-dark);font:600 var(--fs-micro)/1 var(--font-body)}
 .fp__conta[hidden]{display:none}
