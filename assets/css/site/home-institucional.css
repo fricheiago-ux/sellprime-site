@@ -82,8 +82,6 @@
      do topo dela), e a foto, que começa 48px abaixo do topo, entra 128px no fim claro do degradê */
   #para-corretores{margin-top:calc((var(--sp-8) * 2 + var(--sp-7)) * -1)}
   #para-corretores::before{top:calc(var(--sp-8) * 2 + var(--sp-7))}
-  /* o fundo da faixa do proprietário desce até o fim dela e emenda no convite para o cadastro, que vem logo depois */
-  #para-proprietarios::before{bottom:0}
   .esq--pe{display:none}
   .esq--deitado{display:block}
   /* a faixa clara fica atrás; a foto passa dela 48px em cima e embaixo */
@@ -101,4 +99,36 @@
   .faixa__foto{height:480px}
 }
 
+/* ---------- 03/12/2026 (pedidos do Iago) ----------
+   1) Saiu o degradê azulado que ligava o "Quem somos" à faixa do corretor ("linha azul feia"). O "Quem somos" agora
+      termina reto, no petróleo escuro, e a faixa do corretor fica igual às outras (sem subir para dentro dele).
+      As regras antigas do degradê ficaram acima, anuladas aqui (scripts/gerar-degrade.py continua guardado).
+   2) Cada faixa de público com a sua cara, para ninguém confundir (reunião de 23/11: "cada chamada precisa dizer para
+      quem é"): corretor = faixa clara e botão petróleo; proprietário (a do meio) = faixa petróleo escuro, texto creme
+      e botão dourado; comprador = faixa clara e botão de contorno. O rótulo "Para ..." ficou mais forte nas três. */
+.qs{--degrade:0px;padding-bottom:var(--sp-7)}
+.qs::after{display:none}
+#para-corretores{margin-top:0}
+.faixa__eyebrow{font:600 var(--fs-small)/1.3 var(--font-body);letter-spacing:.14em;text-transform:uppercase}
+/* proprietário: no celular a seção inteira fica escura; no computador, só a faixa de trás */
+.faixa.faixa--escura{background:var(--petrol-dark)}
+.faixa--escura .faixa__titulo{color:var(--cream)}
+.faixa--escura .faixa__txt .faixa__eyebrow{color:var(--gold)} /* reforçado: ".faixa__txt p" deixava o rótulo cinza, ilegível no escuro */
+.faixa--escura .faixa__txt p:not(.faixa__eyebrow){color:rgba(243,240,233,.76)}
+.faixa--escura .faixa__link{background:var(--gold);border-color:var(--gold);color:var(--petrol-dark)}
+/* comprador: botão de contorno */
+.faixa--contorno .faixa__link{background:transparent;border-color:var(--petrol-dark);color:var(--petrol-dark)}
+@media (hover:hover){
+  .faixa.faixa--escura:hover::before{background:#102f39}
+  .faixa.faixa--escura:hover .faixa__link{background:#c9ad62;box-shadow:0 14px 28px -10px rgba(0,0,0,.6)}
+  .faixa.faixa--escura:hover .faixa__titulo em{color:var(--gold)}
+  .faixa.faixa--contorno:hover .faixa__link{background:var(--petrol-dark);color:var(--cream)}
+  #para-corretores:hover::before{background:var(--tint-petrol,color-mix(in srgb,var(--petrol) 9%,var(--cream)))}
+}
+@media (min-width:900px){
+  #para-corretores{margin-top:0}
+  #para-corretores::before{top:calc(var(--sp-7) * 2)}
+  .faixa.faixa--escura{background:none}
+  .faixa.faixa--escura::before{background:var(--petrol-dark)}
+}
 

@@ -21,6 +21,20 @@
 .cad__head{display:flex;flex-direction:column;gap:var(--sp-2)}
 .cad__sub{margin:0;color:var(--text-muted)}
 
+/* escolha de perfil (?perfil=escolher): três opções no lugar do formulário. O perfil é posto no <html> antes de a página
+   aparecer (script no <head>), então nada pisca. */
+.cad__perfis{display:none;flex-direction:column;gap:var(--sp-3)}
+[data-perfil=escolher] .cad__perfis{display:flex}
+[data-perfil=escolher] :is(.cad__form,.cad__ou,.cad__sociais,.cad__aviso){display:none}
+.cad__perfis a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:var(--sp-1) var(--sp-3);min-height:72px;padding:var(--sp-4);border:1px solid var(--line);border-radius:var(--radius-md);background:#fff;color:var(--text);text-decoration:none;transition:border-color var(--mo-fast),background var(--mo-fast);-webkit-tap-highlight-color:transparent}
+.cad__perfis b{font:600 var(--fs-body)/1.3 var(--font-body);color:var(--petrol-dark)}
+.cad__perfis span{grid-column:1;font-size:var(--fs-small);line-height:1.4;color:var(--text-muted)}
+.cad__perfis svg{grid-column:2;grid-row:1/3;width:16px;height:16px;color:var(--text-muted)}
+.cad__perfis a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.cad__perfil{margin:calc(var(--sp-3) * -1) 0 0;font-size:var(--fs-small);color:var(--text-muted)}
+.cad__perfil b{font-weight:600;color:var(--text)}
+.cad__perfil a{color:var(--petrol);font-weight:500}
+
 .cad__form{display:flex;flex-direction:column;gap:var(--sp-4)}
 .campo{display:flex;flex-direction:column;gap:var(--sp-2);border:0;padding:0;margin:0;min-width:0}
 .campo label{font-size:var(--fs-small);font-weight:500;color:var(--text)}
@@ -52,7 +66,8 @@
 
 @media (hover:hover){
   .cad__social:hover{border-color:rgba(12,35,43,.35);background:var(--cream)}
-  .cad__voltar:hover,.cad__troca a:hover{color:var(--petrol-dark)}
+  .cad__voltar:hover,.cad__troca a:hover,.cad__perfil a:hover{color:var(--petrol-dark)}
+  .cad__perfis a:hover{border-color:rgba(12,35,43,.35);background:var(--cream)}
 }
 
 @media (min-width:900px){

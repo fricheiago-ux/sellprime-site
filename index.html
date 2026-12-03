@@ -16,21 +16,21 @@
 <meta property="og:url" content="https://sellprimeimoveis.com.br/">
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="assets/fonts/fraunces-italic.woff2?v=1" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/img/imoveis/predio-pinheiros-sp/fachada.webp?v=1" fetchpriority="high">
 <link rel="icon" href="assets/img/marca/favicon.svg?v=1" type="image/svg+xml">
 <link rel="icon" href="assets/img/marca/favicon-32.png?v=1" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/marca/apple-touch-icon.png?v=1">
 <link rel="stylesheet" href="assets/css/design-system/tokens.css?v=5">
-<link rel="stylesheet" href="assets/css/design-system/base.css?v=5">
-<link rel="stylesheet" href="assets/css/site/header.css?v=6">
-<link rel="stylesheet" href="assets/css/site/home.css?v=7">
-<link rel="stylesheet" href="assets/css/site/categorias.css?v=1">
-<link rel="stylesheet" href="assets/css/site/home-institucional.css?v=18">
-<link rel="stylesheet" href="assets/css/site/previa-imovel.css?v=2">
+<link rel="stylesheet" href="assets/css/design-system/base.css?v=6">
+<link rel="stylesheet" href="assets/css/site/header.css?v=12">
+<link rel="stylesheet" href="assets/css/site/corredor.css?v=2">
+<link rel="stylesheet" href="assets/css/site/home.css?v=17">
+<link rel="stylesheet" href="assets/css/site/lista.css?v=2">
+<link rel="stylesheet" href="assets/css/site/vitrine-trilhas.css?v=4">
+<link rel="stylesheet" href="assets/css/site/categorias.css?v=4">
+<link rel="stylesheet" href="assets/css/site/home-institucional.css?v=21">
 <link rel="stylesheet" href="assets/css/site/mapa-busca.css?v=2">
-<link rel="stylesheet" href="assets/css/site/convite.css?v=9">
 <link rel="stylesheet" href="assets/css/site/faq.css?v=1">
-<link rel="stylesheet" href="assets/css/site/footer.css?v=12">
+<link rel="stylesheet" href="assets/css/site/footer.css?v=13">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"SellPrime","legalName":"SELL PRIME IMÓVEIS LTDA","taxID":"68.951.764/0001-04"}</script>
 </head>
@@ -44,23 +44,34 @@
     <a class="site-header__logo" href="index.html" aria-label="SellPrime, ir para a página inicial"><img class="logo-claro" src="assets/img/marca/logo-recorte-cream.svg" alt="SellPrime" width="95" height="40"><img class="logo-escuro" src="assets/img/marca/logo-recorte-petrol.svg" alt="" width="95" height="40"></a>
     <nav class="site-header__nav" aria-label="Principal">
       <ul class="nav">
-        <li class="nav__grupo" data-pagina="index imovel">
-          <a class="nav__link" href="index.html">Imóveis</a>
-          <button class="nav__abre" type="button" aria-expanded="false" aria-controls="sub-imoveis" aria-label="Abrir submenu de Imóveis"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg></button>
-          <div class="sub" id="sub-imoveis"><ul>
+        <li class="nav__grupo" data-pagina="index imoveis imovel">
+          <a class="nav__link" href="index.html">Sou comprador</a>
+          <button class="nav__abre" type="button" aria-expanded="false" aria-controls="sub-comprador" aria-label="Abrir submenu de Sou comprador"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg></button>
+          <div class="sub" id="sub-comprador"><ul>
             <li><a href="index.html#topo"><b>Buscar imóveis</b><span>Por cidade, estado ou bairro</span></a></li>
             <li><a href="index.html#categorias"><b>Por tipo de imóvel</b><span>Apartamentos, casas, coberturas e mais</span></a></li>
-            <li><a href="index.html#imoveis"><b>Em destaque</b><span>Imóveis escolhidos pela curadoria</span></a></li>
+            <li><a href="index.html#imoveis"><b>Imóveis que merecem ser vistos</b><span>A seleção da curadoria</span></a></li>
+            <li><a href="imoveis.html"><b>Todos os imóveis</b><span>A galeria completa, com mapa e filtros</span></a></li>
+            <li><a href="index.html#favoritos" data-favoritos><b>Meus favoritos</b><span>Os imóveis que você guardou</span></a></li>
           </ul></div>
         </li>
-        <li class="nav__grupo">
-          <a class="nav__link" href="corretor.html#ecossistema">Plataforma</a>
-          <button class="nav__abre" type="button" aria-expanded="false" aria-controls="sub-plataforma" aria-label="Abrir submenu de Plataforma"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg></button>
-          <div class="sub" id="sub-plataforma"><ul>
-            <li><a href="corretor.html#ecossistema"><b>Leads</b><span>Contatos interessados chegam ao seu painel</span></a></li>
-            <li><a href="corretor.html#ecossistema"><b>Páginas de imóveis</b><span>Uma vitrine só sua, com o status de cada imóvel</span></a></li>
-            <li><a href="corretor.html#ecossistema"><b>Rede de corretores</b><span>Quem tem o imóvel conectado a quem tem o cliente</span></a></li>
-            <li><a href="corretor.html#ecossistema"><b>CRM</b><span>Cada cliente e cada etapa, sem planilhas</span></a></li>
+        <li class="nav__grupo" data-pagina="proprietario">
+          <a class="nav__link" href="proprietario.html">Sou proprietário</a>
+          <button class="nav__abre" type="button" aria-expanded="false" aria-controls="sub-proprietario" aria-label="Abrir submenu de Sou proprietário"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg></button>
+          <div class="sub" id="sub-proprietario"><ul>
+            <li><a href="proprietario.html#vitrine"><b>Onde o seu imóvel aparece</b><span>A vitrine da SellPrime</span></a></li>
+            <li><a href="proprietario.html#como-funciona"><b>Como funciona</b><span>Os passos até o anúncio</span></a></li>
+            <li><a href="proprietario.html#anunciar"><b>Anunciar meu imóvel</b><span>Fale com a equipe</span></a></li>
+          </ul></div>
+        </li>
+        <li class="nav__grupo" data-pagina="corretor">
+          <a class="nav__link" href="corretor.html">Sou corretor</a>
+          <button class="nav__abre" type="button" aria-expanded="false" aria-controls="sub-corretor" aria-label="Abrir submenu de Sou corretor"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg></button>
+          <div class="sub" id="sub-corretor"><ul>
+            <li><a href="corretor.html#ecossistema"><b>A plataforma</b><span>Leads, páginas de imóveis, rede de corretores e CRM</span></a></li>
+            <li><a href="corretor.html#como-funciona"><b>Como funciona</b><span>O passo a passo da plataforma</span></a></li>
+            <li><a href="corretor.html#diferenciais"><b>Diferenciais</b><span>O seu dia, sem e com a SellPrime</span></a></li>
+            <li><a href="cadastro.html"><b>Criar conta gratuita</b><span>Comece sem pagar nada</span></a></li>
           </ul></div>
         </li>
         <li class="nav__grupo">
@@ -68,114 +79,97 @@
           <button class="nav__abre" type="button" aria-expanded="false" aria-controls="sub-quem-somos" aria-label="Abrir submenu de Quem somos"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg></button>
           <div class="sub" id="sub-quem-somos"><ul>
             <li><a href="index.html#quem-somos"><b>A SellPrime</b><span>Inteligência imobiliária em um só lugar</span></a></li>
-            <li><a href="corretor.html#o-que-e"><b>Como conectamos pessoas</b><span>Proprietários, captadores, vendedores e compradores</span></a></li>
+            <li><a href="corretor.html#o-que-e"><b>Como conectamos pessoas</b><span>Compradores, proprietários e corretores</span></a></li>
             <li><a href="#contato" data-whatsapp data-whatsapp-msg="geral"><b>Falar com a equipe</b><span>Chame no WhatsApp</span></a></li>
           </ul></div>
         </li>
-        <li class="nav__grupo nav__grupo--perfil nav__grupo--cheio" data-pagina="corretor cadastro">
-          <a class="nav__link" href="corretor.html">Sou corretor</a>
-          <button class="nav__abre" type="button" aria-expanded="false" aria-controls="sub-corretor" aria-label="Abrir submenu de Sou corretor"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg></button>
-          <div class="sub sub--dir" id="sub-corretor"><ul>
-            <li><a href="corretor.html#ecossistema"><b>A plataforma</b><span>Tudo o que o corretor tem em um só lugar</span></a></li>
-            <li><a href="corretor.html#como-funciona"><b>Como funciona</b><span>O passo a passo da plataforma</span></a></li>
-            <li><a href="corretor.html#diferenciais"><b>Diferenciais</b><span>O seu dia, sem e com a SellPrime</span></a></li>
-          </ul></div>
+        <li class="nav__grupo" data-pagina="blog"><a class="nav__link" href="blog.html">Blog</a></li>
+        <li class="nav__grupo nav__grupo--icone">
+          <button class="nav__abre nav__fav" type="button" aria-expanded="false" aria-controls="sub-favoritos" aria-label="Meus favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9a4.6 4.6 0 0 1 6.5 6.5Z"/></svg><span class="fav-conta" data-fav-conta hidden>0</span></button>
+          <div class="sub sub--dir sub--fav" id="sub-favoritos"><div class="sub__caixa">
+            <p class="sub__titulo">Meus favoritos</p>
+            <p class="sub__vazio" data-fav-vazio>Toque no coração de um imóvel para guardá-lo aqui.</p>
+            <ul class="sub__fav-lista" data-fav-lista hidden></ul>
+          </div></div>
         </li>
-        <li class="nav__grupo nav__grupo--perfil" data-pagina="proprietario">
-          <a class="nav__link" href="proprietario.html">Sou proprietário</a>
-          <button class="nav__abre" type="button" aria-expanded="false" aria-controls="sub-proprietario" aria-label="Abrir submenu de Sou proprietário"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg></button>
-          <div class="sub sub--dir" id="sub-proprietario"><ul>
-            <li><a href="proprietario.html#vitrine"><b>Vitrine</b><span>Como o seu imóvel aparece</span></a></li>
-            <li><a href="proprietario.html#como-funciona"><b>Como funciona</b><span>Os passos até o anúncio</span></a></li>
-            <li><a href="proprietario.html#anunciar"><b>Anunciar meu imóvel</b><span>Fale com a equipe</span></a></li>
-          </ul></div>
-        </li>
+        <!-- conta (03/12/2026): dois itens separados, como nos portais. "Entrar" é texto simples e "Criar conta" é o único
+             botão em destaque. Os dois abrem cadastro.html na tela de escolha de perfil (perfil=escolher).
+             Entre 900 e 1279px os dois não cabem numa linha: aparece só o botão "Entrar" (a página dele tem "Criar conta"). -->
+        <li class="nav__grupo nav__grupo--conta nav__grupo--largo"><a class="nav__link nav__entra" href="cadastro.html?perfil=escolher&amp;modo=entrar">Entrar</a></li>
+        <li class="nav__grupo nav__grupo--largo"><a class="nav__criar" href="cadastro.html?perfil=escolher">Criar conta</a></li>
+        <li class="nav__grupo nav__grupo--conta nav__grupo--medio"><a class="nav__criar" href="cadastro.html?perfil=escolher&amp;modo=entrar">Entrar</a></li>
       </ul>
     </nav>
+    <!-- coração dos favoritos no celular (etapa 5, 03/12/2026): abre a janela #fav-janela (favoritos.js) -->
+    <button class="fav-movel" type="button" data-fav-abrir aria-label="Meus favoritos" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9a4.6 4.6 0 0 1 6.5 6.5Z"/></svg><span class="fav-conta" data-fav-conta hidden>0</span></button>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-painel" aria-label="Abrir menu"><span></span><span></span></button>
   </div>
 </header>
 <div class="menu-painel" id="menu-painel" hidden>
   <nav class="menu-painel__nav" aria-label="Principal">
-    <div class="mp" data-pagina="index imovel"><a class="mp__titulo" href="index.html">Imóveis</a><ul>
-      <li><a href="index.html#topo">Buscar imóveis</a></li><li><a href="index.html#categorias">Por tipo de imóvel</a></li><li><a href="index.html#imoveis">Em destaque</a></li>
+    <div class="mp mp--conta"><a class="mp__criar" href="cadastro.html?perfil=escolher">Criar conta</a><a class="mp__entra" href="cadastro.html?perfil=escolher&amp;modo=entrar">Entrar</a></div>
+    <div class="mp" data-pagina="index imoveis imovel"><a class="mp__titulo" href="index.html">Sou comprador</a><ul>
+      <li><a href="index.html#topo">Buscar imóveis</a></li><li><a href="index.html#categorias">Por tipo de imóvel</a></li><li><a href="index.html#imoveis">Imóveis que merecem ser vistos</a></li><li><a href="imoveis.html">Todos os imóveis</a></li><li><a href="index.html#favoritos" data-favoritos>Meus favoritos</a></li>
     </ul></div>
-    <div class="mp"><a class="mp__titulo" href="corretor.html#ecossistema">Plataforma</a><ul>
-      <li><a href="corretor.html#ecossistema">Leads</a></li><li><a href="corretor.html#ecossistema">Páginas de imóveis</a></li><li><a href="corretor.html#ecossistema">Rede de corretores</a></li><li><a href="corretor.html#ecossistema">CRM</a></li>
+    <div class="mp" data-pagina="proprietario"><a class="mp__titulo" href="proprietario.html">Sou proprietário</a><ul>
+      <li><a href="proprietario.html#vitrine">Onde o seu imóvel aparece</a></li><li><a href="proprietario.html#como-funciona">Como funciona</a></li><li><a href="proprietario.html#anunciar">Anunciar meu imóvel</a></li>
+    </ul></div>
+    <div class="mp" data-pagina="corretor"><a class="mp__titulo" href="corretor.html">Sou corretor</a><ul>
+      <li><a href="corretor.html#ecossistema">A plataforma</a></li><li><a href="corretor.html#como-funciona">Como funciona</a></li><li><a href="corretor.html#diferenciais">Diferenciais</a></li><li><a href="cadastro.html">Criar conta gratuita</a></li>
     </ul></div>
     <div class="mp"><a class="mp__titulo" href="index.html#quem-somos">Quem somos</a><ul>
       <li><a href="index.html#quem-somos">A SellPrime</a></li><li><a href="corretor.html#o-que-e">Como conectamos pessoas</a></li><li><a href="#contato" data-whatsapp data-whatsapp-msg="geral">Falar com a equipe</a></li>
     </ul></div>
-    <div class="mp" data-pagina="corretor cadastro"><a class="mp__titulo" href="corretor.html">Sou corretor</a><ul>
-      <li><a href="corretor.html#ecossistema">A plataforma</a></li><li><a href="corretor.html#como-funciona">Como funciona</a></li><li><a href="corretor.html#diferenciais">Diferenciais</a></li>
-    </ul></div>
-    <div class="mp" data-pagina="proprietario"><a class="mp__titulo" href="proprietario.html">Sou proprietário</a><ul>
-      <li><a href="proprietario.html#vitrine">Vitrine</a></li><li><a href="proprietario.html#como-funciona">Como funciona</a></li><li><a href="proprietario.html#anunciar">Anunciar meu imóvel</a></li>
-    </ul></div>
+    <div class="mp" data-pagina="blog"><a class="mp__titulo" href="blog.html">Blog</a></div>
   </nav>
 </div>
+<dialog class="fav-janela" id="fav-janela" aria-labelledby="fav-janela-titulo">
+  <div class="fav-janela__topo"><p class="fav-janela__titulo" id="fav-janela-titulo">Meus favoritos</p><button class="fav-janela__x" type="button" data-fav-fechar aria-label="Fechar"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
+  <p class="sub__vazio" data-fav-vazio>Toque no coração de um imóvel para guardá-lo aqui.</p>
+  <ul class="sub__fav-lista" data-fav-lista hidden></ul>
+  <a class="fav-janela__conta" href="cadastro.html?perfil=comprador">Criar conta para ver em qualquer aparelho</a>
+</dialog>
 <!-- FIM-CABECALHO -->
 
 <main id="conteudo">
 
-<!-- 1. PRIMEIRA DOBRA: busca à esquerda, imóvel em evidência à direita (copy provisória, a confirmar com o Iago) -->
-<section class="hero-h" id="topo" aria-labelledby="hero-titulo">
-  <!-- foto escurecida ao fundo (pedido do Iago: apartamento em Pinheiros), título, subtítulo e uma barra de busca só.
-       "Mais filtros" discreto abre os demais campos. Ao buscar, os resultados entram abaixo com o mapa animado. -->
-  <img class="hero-h__fundo" src="assets/img/imoveis/predio-pinheiros-sp/fachada.webp?v=1" alt="" width="1800" height="1208" fetchpriority="high" decoding="async">
-  <div class="wrap hero-h__in">
-    <h1 class="h1 hero-h__titulo" id="hero-titulo">O imóvel certo, escolhido com <em>cuidado</em>.</h1>
-    <p class="hero-h__sub">Imóveis à venda, apresentados por corretores parceiros da SellPrime.</p>
-
-    <form class="busca" id="busca" role="search" aria-label="Buscar imóveis" novalidate>
-      <div class="busca__barra">
-        <svg class="busca__lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <label class="sr-only" for="busca-onde">Onde</label>
-        <input id="busca-onde" type="text" name="onde" list="busca-lugares" placeholder="Cidade, estado ou bairro" autocomplete="off">
+<!-- 1. PRIMEIRA DOBRA (reunião de 23/11/2026, feito em 02/12): o corredor de imóveis da página do proprietário
+     (corredor.css + corredor.js) com a frase "Imóveis que vendem estão aqui.", sem subtítulo, e a barra de busca. -->
+<section class="corr corr--busca" id="topo" aria-labelledby="hero-titulo" data-ls-limite>
+  <div class="corr__palco" id="corr-palco" aria-hidden="true"></div>
+  <div class="corr__veu" aria-hidden="true"></div>
+  <div class="corr__txt">
+    <h1 class="corr__titulo" id="hero-titulo"><span class="corr__linha"><span>Imóveis que vendem</span></span><span class="corr__linha"><span><em>estão</em> aqui.</span></span></h1>
+    <!-- BUSCA INICIAL (02/12/2026, 2º ajuste do Iago): o campo de pesquisa fica sozinho no centro, com o botão ao lado;
+         os outros quatro campos (tipo, valor, quartos e vagas, com ícone e lista compacta de lista.js) vêm embaixo.
+         "Buscar imóveis" e "Mais filtros" abrem a galeria (imoveis.html) com o que foi escolhido; "Mais filtros" abre
+         a galeria já com a gaveta dos demais filtros aberta (mais=1). Funciona sem JavaScript (GET). -->
+    <form class="bb corr__busca" id="busca" action="imoveis.html" method="get" role="search" aria-label="Buscar imóveis">
+      <div class="bb__topo">
+        <label class="ls ls--texto bb__onde"><svg class="ls__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="ls__txt"><span class="ls__rot">Onde</span><input id="busca-onde" type="text" name="onde" list="busca-lugares" placeholder="Cidade, estado ou bairro" autocomplete="off"></span></label>
         <datalist id="busca-lugares"></datalist>
-        <button class="btn busca__ir" type="submit">Buscar</button>
+        <button class="btn bb__ir" type="submit">Buscar imóveis</button>
       </div>
-      <button class="busca__mais" type="button" id="busca-mais-btn" aria-expanded="false" aria-controls="busca-mais"><span>Mais filtros</span><i aria-hidden="true">»</i></button>
-      <div class="busca__campos" id="busca-mais" hidden>
-        <label class="campo"><span>Tipo</span><select name="tipo"><option value="">Todos</option><option>Apartamento</option><option>Casa</option><option>Cobertura</option></select></label>
-        <label class="campo"><span>Quartos</span><select name="quartos"><option value="">Qualquer</option><option value="1">1 ou mais</option><option value="2">2 ou mais</option><option value="3">3 ou mais</option><option value="4">4 ou mais</option></select></label>
-        <label class="campo"><span>Valor</span><select name="preco"></select></label>
-        <label class="campo"><span>Área até (m²)</span><input type="number" name="area" min="0" step="1" inputmode="numeric" placeholder="Ex.: 80"></label>
-        <label class="campo"><span>Vagas</span><select name="vagas"><option value="">Qualquer</option><option value="1">1 ou mais</option><option value="2">2 ou mais</option><option value="3">3 ou mais</option></select></label>
-        <div class="busca__checks"><label class="checar"><input type="checkbox" name="pet"> Aceita pet</label><label class="checar"><input type="checkbox" name="varanda"> Com varanda</label></div>
+      <div class="bb__campos">
+        <div class="ls" data-ls><svg class="ls__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg><span class="ls__rot">Tipo de imóvel</span><select name="tipo"><option value="">Todos</option><option>Apartamento</option><option>Casa</option><option>Cobertura</option><option>Studio</option><option>Loft</option><option>Terreno</option></select></div>
+        <div class="ls" data-ls><svg class="ls__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v.01M17.5 14.5v.01"/></svg><span class="ls__rot">Valor até</span><select name="pmax"><option value="">Qualquer</option><option value="500000">R$ 500 mil</option><option value="800000">R$ 800 mil</option><option value="1000000">R$ 1 milhão</option><option value="1500000">R$ 1,5 milhão</option><option value="2000000">R$ 2 milhões</option><option value="3000000">R$ 3 milhões</option><option value="5000000">R$ 5 milhões</option><option value="8000000">R$ 8 milhões</option></select></div>
+        <div class="ls" data-ls><svg class="ls__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 16h18M6.5 10V7.5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1V10"/></svg><span class="ls__rot">Quartos</span><select name="quartos"><option value="">Qualquer</option><option value="1">1 ou mais</option><option value="2">2 ou mais</option><option value="3">3 ou mais</option><option value="4">4 ou mais</option></select></div>
+        <div class="ls" data-ls><svg class="ls__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17v1.5M19 17v1.5M3 17v-4l2-5a2 2 0 0 1 1.9-1.3h10.2A2 2 0 0 1 19 8l2 5v4z"/><path d="M3.5 13h17M7 15.2v.01M17 15.2v.01"/></svg><span class="ls__rot">Vagas</span><select name="vagas"><option value="">Qualquer</option><option value="1">1 ou mais</option><option value="2">2 ou mais</option><option value="3">3 ou mais</option></select></div>
       </div>
+      <button class="bb__mais" type="submit" name="mais" value="1">Mais filtros<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5"/></svg></button>
     </form>
   </div>
+  <div class="corr__leg" id="corr-leg" aria-live="off"><span class="corr__num" id="corr-num"></span><span class="corr__nome" id="corr-nome"></span><span class="corr__local" id="corr-local"></span></div>
+  <span class="corr__aviso">Imagens ilustrativas</span>
+  <button class="corr__pausa" id="corr-pausa" type="button" aria-label="Pausar a animação" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg></button>
 </section>
 
-<!-- RESULTADOS DA BUSCA: entram no lugar das seções padrão, sem trocar de página -->
-<section class="section resultados" id="resultados" aria-labelledby="res-cont" hidden>
-  <div class="wrap">
-    <div class="sec-topo">
-      <div class="sec-topo__txt">
-        <h2 class="h3" id="res-cont" aria-live="polite"></h2>
-        <ul class="chips" id="res-chips" aria-label="Filtros aplicados"></ul>
-      </div>
-      <button class="btn btn--ghost" type="button" id="res-limpar">Limpar busca</button>
-    </div>
-    <!-- mapa à esquerda (anima do Brasil até o lugar buscado) e imóveis à direita; no celular, o mapa vem em cima -->
-    <div class="res__grid">
-      <div class="res__mapa" id="res-mapa" aria-label="Mapa dos imóveis encontrados"></div>
-      <div class="res__lista">
-        <div class="grade" id="res-grade"></div>
-        <p class="res-vazio" id="res-vazio" hidden>Nenhum imóvel com esses filtros. Tente ampliar a busca.</p>
-      </div>
-    </div>
-    <p class="ilustrativo">Imóveis, fotos e valores ilustrativos.</p>
-  </div>
-</section>
-
-<!-- SEÇÕES PADRÃO DA HOME (somem durante a busca). Próxima: vitrine definitiva. -->
+<!-- SEÇÕES DA HOME. Os resultados da busca ficam em imoveis.html (a galeria), desde 02/12/2026. -->
 <div class="home-padrao" id="home-padrao">
 
 <!-- 2. CATEGORIAS (molde: seção de serviços de uma referência, adaptado em 19/11/2026; cartões menores).
      Computador: o cartão sob o mouse se alarga e os vizinhos encolhem. Celular e tablet: faixa que rola de lado, sem efeito.
-     Clique: aplica o filtro na busca da primeira dobra e mostra os resultados (mesma página). Categorias provisórias, a confirmar com o Iago. -->
+     Clique: abre a galeria (imoveis.html) já com o filtro da categoria. -->
 <section class="section cats" id="categorias" aria-labelledby="cats-titulo">
   <div class="wrap">
     <div class="sec-topo cats__topo">
@@ -186,36 +180,44 @@
       <p class="cats__meta">Apartamentos, casas e coberturas à venda.</p>
     </div>
     <ul class="cats__lista" role="list">
-      <li class="cat"><button class="cat__btn" type="button" data-cat-tipo="Apartamento" data-cat-extra="">
+      <li class="cat"><a class="cat__btn" href="imoveis.html?tipo=Apartamento" data-cat-tipo="Apartamento" data-cat-extra="">
+        <span class="cat__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21V4h12v17M3 21h18M10 8h1M13 8h1M10 12h1M13 12h1M10 16h1M13 16h1"/></svg></span>
         <img src="assets/img/imoveis/predio-pinheiros-sp/fachada-thumb.webp?v=1" alt="Fachada de prédio residencial em Pinheiros, São Paulo" width="800" height="537" loading="lazy" decoding="async">
         <span class="cat__txt"><span class="cat__n">01</span><span class="cat__nome">Apartamentos</span><span class="cat__desc">Prédios com portaria, perto de tudo na cidade.</span><span class="cat__ver"><span data-cat-conta></span><i class="cat__disc"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span></span>
-      </button></li>
-      <li class="cat"><button class="cat__btn" type="button" data-cat-tipo="Casa" data-cat-extra="">
+      </a></li>
+      <li class="cat"><a class="cat__btn" href="imoveis.html?tipo=Casa" data-cat-tipo="Casa" data-cat-extra="">
+        <span class="cat__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/></svg></span>
         <img src="assets/img/imoveis/casa-jardim-america-go/fachada-thumb.webp?v=1" alt="Casa térrea com quintal em Goiânia" width="800" height="537" loading="lazy" decoding="async">
         <span class="cat__txt"><span class="cat__n">02</span><span class="cat__nome">Casas</span><span class="cat__desc">Quintal, garagem e espaço para a família crescer.</span><span class="cat__ver"><span data-cat-conta></span><i class="cat__disc"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span></span>
-      </button></li>
-      <li class="cat"><button class="cat__btn" type="button" data-cat-tipo="Cobertura" data-cat-extra="">
+      </a></li>
+      <li class="cat"><a class="cat__btn" href="imoveis.html?tipo=Cobertura" data-cat-tipo="Cobertura" data-cat-extra="">
+        <span class="cat__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9h14v12M9 9V5h10v4M9 13h2M13 13h2M9 17h2M13 17h2"/></svg></span>
         <img src="assets/img/imoveis/cobertura-moema-sp/varanda-thumb.webp?v=1" alt="Terraço de cobertura com vista da cidade em Moema, São Paulo" width="800" height="537" loading="lazy" decoding="async">
         <span class="cat__txt"><span class="cat__n">03</span><span class="cat__nome">Coberturas</span><span class="cat__desc">Terraço, vista aberta e o último andar só seu.</span><span class="cat__ver"><span data-cat-conta></span><i class="cat__disc"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span></span>
-      </button></li>
-      <li class="cat"><button class="cat__btn" type="button" data-cat-tipo="" data-cat-extra="varanda">
-        <img src="assets/img/imoveis/predio-ipanema-rj/varanda-thumb.webp?v=1" alt="Varanda de apartamento em Ipanema, Rio de Janeiro" width="800" height="537" loading="lazy" decoding="async">
-        <span class="cat__txt"><span class="cat__n">04</span><span class="cat__nome">Com varanda</span><span class="cat__desc">Um espaço a mais para o café e o fim de tarde.</span><span class="cat__ver"><span data-cat-conta></span><i class="cat__disc"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span></span>
-      </button></li>
+      </a></li>
+      <li class="cat"><a class="cat__btn" href="imoveis.html?piscina=1" data-cat-tipo="" data-cat-extra="piscina">
+        <span class="cat__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 16.5c1.5 0 1.5 1 3 1s1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1M3 20.5c1.5 0 1.5 1 3 1s1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1M9 14V6a2 2 0 0 1 4 0M15 14V6a2 2 0 0 1 4 0M9 10h6"/></svg></span>
+        <img src="assets/img/imoveis/casa-jardim-das-figueiras/foto-1-thumb.webp?v=1" alt="Casa com piscina e jardim em Campinas" width="800" height="600" loading="lazy" decoding="async">
+        <span class="cat__txt"><span class="cat__n">04</span><span class="cat__nome">Com piscina</span><span class="cat__desc">Água, sol e lazer sem sair de casa.</span><span class="cat__ver"><span data-cat-conta></span><i class="cat__disc"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span></span>
+      </a></li>
     </ul>
   </div>
 </section>
 
-<!-- 3. VITRINE (versão provisória, só para testar o cartão) -->
+<!-- 3. CARROSSEL "Imóveis que merecem ser vistos" (reunião de 23/11/2026, conferido na gravação em 02/12): a vitrine
+     da página do proprietário, com as duas fileiras de imóveis que passam sozinhas (vitrine-trilhas.css), sem a barra
+     de filtros dela. Montado por home.js. Tocar ou clicar num imóvel abre a página dele. Critério de quais imóveis entram:
+     [A DEFINIR] com os sócios (hoje, todos os imóveis à venda da base). -->
 <section class="section" id="imoveis" aria-labelledby="dest-titulo">
   <div class="wrap">
     <div class="sec-topo">
       <div class="sec-topo__txt">
-        <p class="eyebrow">Em destaque</p>
-        <h2 class="h3" id="dest-titulo">Imóveis em destaque</h2>
+        <p class="eyebrow">Curadoria SellPrime</p>
+        <h2 class="h3" id="dest-titulo">Imóveis que merecem ser <em>vistos</em>.</h2>
       </div>
+      <a class="btn btn--ghost" href="imoveis.html">Ver todos os imóveis</a>
     </div>
-    <div class="grade" id="destaques-grade"></div>
+    <div class="vt"><ul class="vt__fileiras" id="home-fileiras" aria-label="Imóveis em destaque. Passe o mouse para parar."></ul></div>
     <p class="ilustrativo">Imóveis, fotos e valores ilustrativos.</p>
   </div>
 </section>
@@ -256,7 +258,7 @@
 </section>
 
 <!-- 6. FAIXA PROPRIETÁRIO (mesmo molde, espelhado: foto à esquerda). -->
-<section class="faixa faixa--foto-esq" id="para-proprietarios" aria-labelledby="fx-pro-titulo">
+<section class="faixa faixa--foto-esq faixa--escura" id="para-proprietarios" aria-labelledby="fx-pro-titulo">
   <div class="wrap faixa__in">
     <div class="faixa__txt">
       <p class="faixa__eyebrow">Para proprietários</p>
@@ -270,41 +272,23 @@
   </div>
 </section>
 
-</div>
-
-<!-- 7. CRIAR CONTA: o mesmo convite do fim da página do corretor (convite.css/convite.js). Aqui com o fundo
-     emendado na faixa do proprietário, sem a abertura das margens, para não aparecer faixa clara entre as duas. -->
-<section class="section conv conv--emenda" id="criar-conta" aria-labelledby="fim-titulo">
-  <div class="wrap">
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="sp-avatar" viewBox="0 0 24 24"><circle cx="12" cy="9" r="4.3" fill="currentColor"/><path d="M3.6 22c.9-5.2 4.3-7.8 8.4-7.8s7.5 2.6 8.4 7.8z" fill="currentColor"/></symbol></defs></svg>
-    <div class="conv__grade">
-      <div class="conv__chamada">
-        <div class="conv__topo">
-          <p class="eyebrow">Seu cadastro</p>
-          <h2 class="h2 conv__titulo" id="fim-titulo">Comece pelo seu cadastro.</h2>
-          <p class="lead">Crie sua conta gratuita e conheça as ferramentas da plataforma.</p>
-        </div>
-        <div class="conv__caixa">
-          <p class="conv__rotulo">Crie sua conta gratuita</p>
-          <a class="btn" href="cadastro.html">Comece gratuitamente <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-        </div>
-      </div>
-      <div class="conv__painel" aria-label="Ilustração: o que você recebe ao criar a conta">
-        <div class="conv__barra"><span class="conv__marca"><img src="assets/img/marca/logo-casa-cream.svg" alt="" width="20" height="19">painel.sellprime</span><span class="conv__status"><i aria-hidden="true"></i>Pronto quando você estiver</span></div>
-        <div class="conv__pedido"><span class="av av--petrol conv__voce" aria-hidden="true"><svg><use href="#sp-avatar"/></svg></span><p>Quero começar a usar a SellPrime.</p></div>
-        <ul class="conv__lista">
-          <li class="conv__item"><span class="conv__tick" aria-hidden="true">✓</span><span>Plataforma gratuita</span></li>
-          <li class="conv__item"><span class="conv__tick" aria-hidden="true">✓</span><span>Acesso descomplicado, com e-mail, Google ou Microsoft</span></li>
-          <li class="conv__item"><span class="conv__tick" aria-hidden="true">✓</span><span>Leads, páginas, rede e CRM num só lugar</span></li>
-          <li class="conv__item"><span class="conv__tick" aria-hidden="true">✓</span><span>Suporte da equipe pelo WhatsApp</span></li>
-        </ul>
-        <!-- a marca em partículas, que se formam conforme a rolagem (preenche o espaço abaixo da lista) -->
-        <div class="conv__pontos" aria-hidden="true"><canvas></canvas></div>
-        <div class="conv__rodape"><a href="cadastro.html">Criar minha conta →</a></div>
-      </div>
+<!-- 7. FAIXA COMPRADOR (reunião de 23/11/2026: "fecha a trinca" de públicos, no lugar de "Comece pelo seu cadastro").
+     Mesmo molde das outras duas. O botão abre a galeria com todos os imóveis (imoveis.html). -->
+<section class="faixa faixa--contorno" id="para-compradores" aria-labelledby="fx-comp-titulo">
+  <div class="wrap faixa__in">
+    <div class="faixa__txt">
+      <p class="faixa__eyebrow">Para compradores</p>
+      <h2 class="faixa__titulo" id="fx-comp-titulo">O imóvel que você procura, com <em>curadoria</em>.</h2>
+      <p>Busque por cidade, estado ou bairro e conheça cada imóvel apresentado por um corretor parceiro.</p>
+      <a class="btn faixa__link" href="imoveis.html">Ver todos os imóveis <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="faixa__foto">
+      <img src="assets/img/imoveis/apto-ipanema/foto-1.webp?v=1" srcset="assets/img/imoveis/apto-ipanema/foto-1-thumb.webp?v=1 800w, assets/img/imoveis/apto-ipanema/foto-1.webp?v=1 1200w" sizes="(min-width:900px) 45vw, 100vw" alt="Sala clara de apartamento com janela ampla (imagem ilustrativa)" width="1200" height="900" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
+
+</div>
 
 <!-- PERGUNTAS FREQUENTES: sempre a última seção, antes do rodapé -->
 <section class="section faq" id="faq" aria-labelledby="faq-titulo">
@@ -325,11 +309,11 @@
         </li>
         <li class="faq__item">
           <h3><button class="faq__q" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3"><span class="faq__t">Como encontro o imóvel que quero?</span><span class="faq__ico" aria-hidden="true"></span></button></h3>
-          <div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p>Digite uma cidade, um estado ou um bairro na busca. Em “Mais filtros” você ajusta tipo, quartos, valor, área, vagas, pet e varanda. O mapa mostra onde ficam os imóveis encontrados.</p></div></div>
+          <div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p>Na busca do topo, escolha onde, o tipo de imóvel, o valor, os quartos e as vagas e clique em “Buscar imóveis”. Na página de resultados, os filtros do topo refinam a busca (suítes, banheiros, metragem, andar e itens do condomínio) e o mapa mostra onde ficam os imóveis.</p></div></div>
         </li>
         <li class="faq__item">
           <h3><button class="faq__q" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4"><span class="faq__t">Preciso ter conta para ver os imóveis?</span><span class="faq__ico" aria-hidden="true"></span></button></h3>
-          <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p>Você pode buscar e abrir a prévia de cada imóvel sem conta. A página completa do imóvel pede login.</p></div></div>
+          <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p>Não. Você busca, abre a página completa de cada imóvel e pede para agendar uma visita sem criar conta.</p></div></div>
         </li>
         <li class="faq__item">
           <h3><button class="faq__q" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5"><span class="faq__t">Como falo com a equipe?</span><span class="faq__ico" aria-hidden="true"></span></button></h3>
@@ -357,6 +341,15 @@
         </div>
         <p class="site-footer__nota">A equipe responde pelo WhatsApp.</p>
       </div>
+      <nav class="site-footer__col" aria-label="Sou comprador">
+        <h3>Sou comprador</h3>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="index.html#topo">Buscar imóveis</a></li>
+          <li><a href="index.html#categorias">Por tipo de imóvel</a></li>
+          <li><a href="imoveis.html">Todos os imóveis</a></li>
+        </ul>
+      </nav>
       <nav class="site-footer__col" aria-label="Sou corretor">
         <h3>Sou corretor</h3>
         <ul>
@@ -381,6 +374,7 @@
     </div>
     <div class="site-footer__base">
       <span>SELL PRIME IMÓVEIS LTDA · CNPJ 68.951.764/0001-04</span>
+      <span class="site-footer__links"><a href="blog.html">Blog</a><a href="privacidade.html">Política de privacidade</a></span>
       <span>© 2026 SellPrime. Todos os direitos reservados.</span>
     </div>
   </div>
@@ -389,16 +383,18 @@
 
 <script src="assets/js/site/config.js?v=3" defer></script>
 <script src="assets/js/site/rodape.js?v=2" defer></script>
-<script src="assets/js/site/header.js?v=5" defer></script>
+<script src="assets/js/site/header.js?v=6" defer></script>
 <script src="assets/js/site/faq.js?v=1" defer></script>
-<script src="assets/js/site/contato.js?v=7" defer></script>
+<script src="assets/js/site/contato.js?v=8" defer></script>
 <script src="assets/js/design-system/revelar.js?v=5" defer></script>
-<script src="assets/js/site/imoveis-base.js?v=3" defer></script>
-<script src="assets/js/site/imoveis-data.js?v=6" defer></script>
+<script src="assets/js/site/imoveis-base.js?v=6" defer></script>
+<script src="assets/js/site/corredor.js?v=4" defer></script>
+<script src="assets/js/site/imoveis-data.js?v=9" defer></script>
 <script src="assets/js/site/mapa-busca.js?v=4" defer></script>
-<script src="assets/js/site/previa-imovel.js?v=4" defer></script>
-<script src="assets/js/site/home.js?v=8" defer></script>
+<script src="assets/js/site/lista.js?v=1" defer></script>
+<script src="assets/js/site/home.js?v=17" defer></script>
 <script src="assets/js/site/home-quem-somos.js?v=4" defer></script>
-<script src="assets/js/site/convite.js?v=7" defer></script>
+<script src="assets/js/site/favoritos.js?v=3" defer></script>
+<script src="assets/js/site/fotos-card.js?v=1" defer></script>
 </body>
 </html>

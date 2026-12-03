@@ -27,6 +27,10 @@ document.addEventListener('click',e=>{if(!e.target.closest('.nav__grupo'))fechar
 let y0=scrollY;addEventListener('scroll',()=>{if(Math.abs(scrollY-y0)>40){y0=scrollY;fecharTodos()}},{passive:true});addEventListener('scroll',()=>{if(!grupos.some(g=>g.classList.contains('is-aberto')))y0=scrollY},{passive:true});
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;const g=grupos.find(x=>x.classList.contains('is-aberto'));if(g){fecharTodos();g.querySelector('.nav__abre').focus()}});
 
+/* "Meus favoritos" (submenu de Sou comprador) abre o cartão do coração, no computador */
+const fav=grupos.find(g=>g.querySelector('.nav__fav'));
+document.querySelectorAll('.sub [data-favoritos]').forEach(a=>a.addEventListener('click',e=>{if(!fav)return;e.preventDefault();e.stopPropagation();abrir(fav);fav.querySelector('.nav__fav').focus()}));
+
 /* menu do celular */
 const btn=document.querySelector('.menu-btn'),painel=document.getElementById('menu-painel');
 if(!btn||!painel)return;

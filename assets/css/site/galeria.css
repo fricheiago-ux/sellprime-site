@@ -1,0 +1,153 @@
+/* GALERIA DE IMÓVEIS (imoveis.html, 02/12/2026). Molde: a página de compra do QuintoAndar, com a marca daqui.
+   - barra de filtros presa abaixo do cabeçalho: campo "Onde" + filtros rápidos (botões-pílula que abrem um cartão);
+   - celular (até 899px): os botões rolam de lado e o cartão de cada filtro sobe do pé da tela, com fundo escuro;
+     computador (900+): o cartão abre logo abaixo do botão;
+   - "Mais filtros": gaveta lateral à esquerda (tela cheia no celular);
+   - resultados: mapa em cima no celular; no computador, mapa à esquerda (parado enquanto a lista rola) e imóveis à
+     direita, em 2 colunas (640+).
+   A barra NÃO usa backdrop-filter nem transform: qualquer um dos dois prenderia os cartões "fixed" dentro dela. */
+/* 03/12/2026 (pedido do Iago: "tudo muito espremido", quer pelo menos 3 imóveis por linha ao lado do mapa, como no
+   QuintoAndar): a barra e os resultados usam a largura toda da tela (wrap--cheia); no computador a lista fica à
+   esquerda e o mapa à direita, colado na borda da tela. 3 imóveis por linha a partir de 1280px, 2 entre 900 e 1279. */
+.wrap--cheia{--maxw:none}
+/* MODO VITRINE (página do proprietário, 03/12/2026): os mesmos filtros dentro da seção da vitrine. A barra não fica
+   presa no topo e não tem fundo nem linha; embaixo, uma linha com a contagem, os filtros aplicados e o "Ordenar". */
+.gal__barra.gal__barra--vitrine{position:relative;top:auto;border:0;background:none} /* seletor reforçado: a regra base .gal__barra vem depois no arquivo */
+.gal__barra--vitrine .gal__barra-in{padding-block:0}
+.gal__barra--vitrine .gal__onde{background:var(--cream)}
+.gal__barra--vitrine .fp__btn{background:var(--cream)}
+.gal__topo.gal__topo--vitrine{align-items:center;margin:var(--sp-4) 0 var(--sp-5)}
+.gal__topo--vitrine .gal__titulo{grid-auto-flow:row}
+.gal__topo--vitrine .vf__conta{margin:0}
+.gal{padding-top:var(--header-h);--barra-h:124px}
+.gal__barra{position:sticky;top:var(--header-h);z-index:30;background:var(--cream);border-bottom:1px solid var(--line)}
+.gal__barra-in{display:grid;gap:var(--sp-2);padding-block:var(--sp-3)}
+.gal__onde{display:flex;align-items:center;gap:var(--sp-2);min-height:48px;padding:0 var(--sp-4);border:1px solid var(--line);border-radius:var(--radius-pill);background:var(--cream-2);min-width:0}
+.gal__onde svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--text-muted);stroke-width:1.6;stroke-linecap:round}
+.gal__onde input{flex:1;min-width:0;min-height:46px;border:0;background:transparent;font-size:var(--fs-body);color:var(--text);outline:none}
+.gal__onde input::placeholder{color:var(--text-muted)}
+.gal__onde:focus-within{border-color:var(--petrol-dark);box-shadow:0 0 0 1px var(--petrol-dark)}
+.gal__chips{display:flex;gap:var(--sp-2);overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gutter) * -1);padding:2px var(--gutter)}
+.gal__chips::-webkit-scrollbar{display:none}
+
+/* filtro rápido: botão-pílula + cartão */
+.fp{flex:none}
+.fp__btn{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:44px;padding:0 var(--sp-4);border:1px solid var(--line);border-radius:var(--radius-pill);background:var(--cream);color:var(--petrol-dark);font:500 var(--fs-small)/1 var(--font-body);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background var(--mo-fast) var(--ease),color var(--mo-fast) var(--ease),border-color var(--mo-fast) var(--ease)}
+.fp__btn[aria-expanded="true"]{border-color:var(--petrol-dark);box-shadow:0 0 0 1px var(--petrol-dark)}
+.fp.is-ativo .fp__btn{background:var(--petrol-dark);border-color:var(--petrol-dark);color:var(--cream)}
+.fp__btn:focus-visible,.fp__limpar:focus-visible,.gav__fechar:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.fp__seta{width:10px;height:8px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--mo-base) var(--ease)}
+.fp__btn[aria-expanded="true"] .fp__seta{transform:rotate(180deg)}
+.fp__ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.fp__btn--mais{flex:none}
+.fp__conta{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:var(--radius-pill);background:var(--gold);color:var(--petrol-dark);font:600 var(--fs-micro)/1 var(--font-body)}
+.fp__conta[hidden]{display:none}
+/* celular: o cartão sobe do pé da tela (largura pela janela, não pelo pai) */
+.fp__painel{position:fixed;left:0;bottom:0;z-index:2;width:100vw;max-height:80dvh;overflow-y:auto;overscroll-behavior:contain;padding:var(--sp-5) var(--gutter) calc(var(--sp-4) + env(safe-area-inset-bottom,0px));background:var(--cream);border-radius:var(--radius-lg) var(--radius-lg) 0 0;box-shadow:0 -24px 48px -20px rgba(12,35,43,.45)}
+.fp__painel[hidden]{display:none}
+.fp__rodape{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3);margin-top:var(--sp-4);padding-top:var(--sp-3);border-top:1px solid var(--line)}
+.fp__limpar{min-height:44px;padding:0;border:0;background:none;color:var(--petrol);font:500 var(--fs-small)/1 var(--font-body);text-decoration:underline;text-underline-offset:3px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fp__limpar[hidden]{display:none}
+
+/* lista de opções (tipo de imóvel): uma por linha */
+.opcoes{border:0;padding:0;margin:0;display:grid}
+.opcoes label{display:flex;align-items:center;gap:var(--sp-3);min-height:44px;font-size:var(--fs-small);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.opcoes input,.checar input{width:20px;height:20px;accent-color:var(--petrol);flex:none}
+.checar{display:inline-flex;align-items:center;gap:var(--sp-3);min-height:44px;cursor:pointer;font-size:var(--fs-small);-webkit-tap-highlight-color:transparent}
+
+/* pílulas (quartos, vagas, suítes, banheiros, andar): rádios com cara de botão. A escolhida fica petróleo cheia.
+   O rádio de verdade fica escondido só para os olhos (teclado e leitor de tela usam). */
+.pilulas{border:0;padding:0;margin:0;min-width:0;display:grid;gap:var(--sp-1)}
+.pilulas legend,.gav__grupo legend{padding:0;margin-bottom:var(--sp-2);font:600 var(--fs-small)/1.2 var(--font-body);color:var(--petrol-dark)}
+.pilulas__ops{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.pilulas label{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pilulas input{position:absolute;opacity:0;width:1px;height:1px}
+.pilulas span{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 var(--sp-3);border:1px solid var(--line);border-radius:var(--radius-pill);font:500 var(--fs-small)/1 var(--font-body);color:var(--petrol-dark);background:var(--cream);transition:background var(--mo-fast) var(--ease),color var(--mo-fast) var(--ease),border-color var(--mo-fast) var(--ease)}
+.pilulas input:checked+span{background:var(--petrol-dark);border-color:var(--petrol-dark);color:var(--cream)}
+.pilulas input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+
+/* fundo escuro: atrás do cartão de filtro (celular) e da gaveta. Tamanho pela janela. */
+.gal__fundo{position:fixed;left:0;top:0;z-index:29;width:100vw;height:100dvh;background:rgba(12,35,43,.45)}
+.gal__fundo[hidden]{display:none}
+.gal__fundo.is-gaveta{z-index:69}
+
+/* gaveta "Mais filtros" */
+.gav{position:fixed;left:0;top:0;z-index:70;width:min(440px,100vw);height:100dvh;display:flex;flex-direction:column;background:var(--cream);box-shadow:24px 0 48px -20px rgba(12,35,43,.45);animation:gav-entra var(--mo-base) var(--ease)}
+.gav[hidden]{display:none}
+@keyframes gav-entra{from{transform:translateX(-24px);opacity:0}to{transform:none;opacity:1}}
+.gav__topo{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-3) var(--sp-5);border-bottom:1px solid var(--line)}
+.gav__topo .h4{margin:0}
+.gav__fechar{width:44px;height:44px;margin-right:-10px;display:grid;place-items:center;border:0;background:transparent;color:var(--petrol-dark);cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent}
+.gav__fechar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.gav__corpo{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:var(--sp-5);display:grid;gap:var(--sp-6);align-content:start}
+.gav__grupo{border:0;padding:0;margin:0;min-width:0}
+.gav__checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--sp-4)}
+.gav__pe{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-3) var(--sp-5) calc(var(--sp-3) + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+
+/* resultados */
+.gal__res{padding-block:var(--sp-6) var(--sp-8)}
+.gal__topo{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:var(--sp-4);margin-bottom:var(--sp-5)}
+.gal__titulo{display:grid;gap:var(--sp-3);min-width:0}
+.gal__titulo .h3{margin:0}
+.gal__acoes{display:flex;align-items:center;gap:var(--sp-4)}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.chips:empty{display:none}
+.chip{display:inline-flex;align-items:center;min-height:32px;padding:0 var(--sp-3);border:1px solid var(--line);border-radius:var(--radius-pill);font-size:var(--fs-small)}
+/* "Ordenar": a lista suspensa compacta, em versão pílula */
+.ls--mini{flex:none}
+.ls--mini .ls__btn{min-height:44px;padding:0 var(--sp-4);border-radius:var(--radius-pill);gap:var(--sp-2)}
+.ls--mini .ls__txt{display:flex;align-items:baseline;gap:var(--sp-2)}
+.ls--mini .ls__rot{font-weight:400;color:var(--text-muted)}
+.ls--mini .ls__val{font-weight:600}
+.ls--mini .ls__lista{left:auto;right:0;min-width:200px}
+.res__grid{display:grid;gap:var(--sp-5)}
+.res__mapa{height:260px}
+.res-vazio{padding-block:var(--sp-7);text-align:center;color:var(--text-muted);display:grid;gap:var(--sp-4);justify-items:center}
+.res-vazio[hidden]{display:none}
+.res-vazio p{margin:0}
+.ilustrativo{margin-top:var(--sp-5);font-size:var(--fs-small);color:var(--text-muted)}
+
+/* grade e cartão de imóvel (vieram de home.css) */
+.grade{display:grid;gap:var(--sp-5)}
+.cartao{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;background:var(--cream);position:relative}
+/* o cartão inteiro abre a prévia: um botão transparente cobre o cartão */
+.cartao__abrir{position:absolute;inset:0;z-index:2;border:0;padding:0;background:transparent;cursor:pointer;border-radius:inherit;-webkit-tap-highlight-color:transparent}
+.cartao__abrir:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.cartao__foto{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--cream-2)}
+.cartao__foto img{width:100%;height:100%;object-fit:cover;transition:transform var(--mo-slow) var(--ease)}
+.cartao__selo{position:absolute;left:var(--sp-3);top:var(--sp-3);display:inline-flex;align-items:center;min-height:24px;padding:0 var(--sp-3);border-radius:var(--radius-pill);background:var(--cream);font:500 var(--fs-micro)/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase}
+.cartao__corpo{display:grid;gap:var(--sp-2);padding:var(--sp-4);flex:1;align-content:start}
+.cartao__preco{font:500 var(--fs-lead)/1.2 var(--font-body)}
+.cartao__titulo{font:500 var(--fs-lead)/1.25 var(--font-title)}
+.cartao__local{font-size:var(--fs-small);color:var(--text-muted)}
+.cartao__ficha{list-style:none;margin:var(--sp-2) 0 0;padding:var(--sp-3) 0 0;display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-4);border-top:1px solid var(--line);font-size:var(--fs-small)}
+.grade--entra .cartao{animation:cartao-sobe var(--mo-slow) var(--ease) both;animation-delay:calc(var(--i,0)*60ms)}
+@keyframes cartao-sobe{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+@media (hover:hover){
+  .fp:not(.is-ativo) .fp__btn:hover{border-color:var(--petrol)}
+  .gav__fechar:hover{background:var(--cream-2)}
+  .cartao:hover .cartao__foto img{transform:scale(1.04)}
+  .cartao{transition:box-shadow var(--mo-base) var(--ease)}
+  .cartao:hover{box-shadow:var(--shadow-soft)}
+}
+@media (min-width:640px){
+  .grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:900px){
+  .gal{--barra-h:73px}
+  .gal__barra-in{display:flex;align-items:center;gap:var(--sp-3)}
+  .gal__onde{flex:0 1 300px}
+  .gal__chips{flex:1;flex-wrap:wrap;overflow:visible;margin:0;padding:0}
+  .fp{position:relative}
+  .fp__painel{position:absolute;left:0;bottom:auto;top:calc(100% + 8px);width:360px;max-height:none;overflow:visible;padding:var(--sp-4);border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:0 24px 48px -20px rgba(12,35,43,.45)}
+  .gal__fundo:not(.is-gaveta){display:none}
+  .res__grid{grid-template-columns:minmax(0,1fr) clamp(300px,30vw,640px);align-items:start;column-gap:var(--sp-5)}
+  .res__lista{grid-column:1;grid-row:1}
+  /* mapa à direita, colado na borda da tela (sem margem e sem canto arredondado do lado de fora) */
+  .res__mapa.mapa{grid-column:2;grid-row:1;margin-right:calc(var(--gutter) * -1);border-right:0;border-radius:var(--radius-lg) 0 0 var(--radius-lg);position:sticky;top:calc(var(--header-h) + var(--barra-h) + var(--sp-4));height:calc(100svh - var(--header-h) - var(--barra-h) - var(--sp-4) * 2)}
+}
+@media (min-width:1280px){
+  .res__lista .grade{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){.gav,.grade--entra .cartao{animation:none}.fp__btn,.fp__seta,.pilulas span{transition:none}}

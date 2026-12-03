@@ -13,7 +13,7 @@
 
 .cat__btn{position:relative;display:block;width:100%;height:340px;padding:0;border:0;border-radius:var(--radius-lg);overflow:hidden;background:var(--petrol);color:var(--cream);text-align:left;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .cat__btn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform var(--mo-slow) var(--ease)}
-.cat__btn::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,35,43,0) 30%,rgba(12,35,43,.82));pointer-events:none}
+.cat__btn::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,35,43,.24) 30%,rgba(12,35,43,.82));pointer-events:none}
 .cat__txt{position:absolute;z-index:1;inset:auto var(--sp-5) var(--sp-5);display:flex;flex-direction:column;gap:var(--sp-2)}
 .cat__n{font:500 var(--fs-micro)/1 var(--font-body);letter-spacing:.14em;color:rgba(243,240,233,.7)}
 .cat__nome{font:400 italic var(--fs-h4)/1.1 var(--font-title);letter-spacing:-.01em}
@@ -22,6 +22,12 @@
 .cat__disc{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--cream);color:var(--petrol-dark)}
 .cat__disc svg{width:12px;height:12px;transition:transform var(--mo-base) var(--ease)}
 .cat__btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* ÍCONE DE CATEGORIA (02/12/2026, pedido do Iago; substitui a fita animada, que ele achou chamativa): um desenho de
+   linha fina dentro de um disco escuro, no alto do cartão (o mesmo traço do contorno de fachada da marca), para mostrar que o cartão é um grupo
+   de imóveis e não um imóvel. Fica sempre à vista, discreto. Com mouse, ao passar no cartão ele sobe um pouco e fica
+   dourado. No toque não há efeito. Anima-se o <svg> inteiro, nunca um traço de dentro. */
+.cat__ico{position:absolute;z-index:1;top:var(--sp-4);left:var(--sp-4);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(12,35,43,.6);border:1px solid rgba(243,240,233,.35);color:var(--cream);pointer-events:none;transition:transform var(--mo-base) var(--ease),color var(--mo-base) var(--ease),background-color var(--mo-base) var(--ease)} /* o disco escuro garante a leitura em qualquer foto */
+.cat__ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
 
 @media (min-width:640px){
   .cat{flex-basis:44%}
@@ -38,6 +44,7 @@
   .cat:hover{flex-grow:1.9}
   .cat:hover .cat__btn img{transform:scale(1.04)}
   .cat:hover .cat__desc{opacity:1;max-height:4em}
+  .cat:hover .cat__ico{transform:translateY(-4px);color:var(--gold);background-color:var(--petrol-dark)}
   .cat:hover .cat__disc svg{transform:translate(2px,-2px) rotate(-45deg)}
 }
 
@@ -46,5 +53,5 @@
 }
 
 @media (prefers-reduced-motion:reduce){
-  .cat,.cat__btn img,.cat__desc,.cat__disc svg{transition:none}
+  .cat,.cat__btn img,.cat__desc,.cat__disc svg,.cat__ico{transition:none}
 }

@@ -1,0 +1,14 @@
+/* BLOG (02/12/2026): página padrão sem artigos. Título, texto curto e os três temas (comprador, proprietário, corretor)
+   marcados "Em breve". Celular: os temas um embaixo do outro; a partir de 900px, três colunas. */
+.blog{padding-top:calc(var(--header-h) + var(--sp-8));min-height:70vh}
+.blog__titulo{margin:var(--sp-4) 0 0;max-width:16ch;color:var(--petrol-dark)}
+.blog__lead{margin:var(--sp-5) 0 0;max-width:46ch}
+.blog__temas{list-style:none;margin:var(--sp-8) 0 0;padding:0;display:grid;gap:var(--sp-4)}
+.blog__tema{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-6) var(--sp-5);border:1px solid var(--line);border-radius:var(--radius-md);background:var(--cream-2)}
+.blog__tema .h4{margin:0;color:var(--petrol-dark)}
+.blog__tema p:not(.eyebrow){margin:0;color:var(--text-muted);line-height:1.55}
+.blog__breve{margin-top:auto;padding-top:var(--sp-3);font:600 var(--fs-micro)/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+
+@media (min-width:900px){
+  .blog__temas{grid-template-columns:repeat(3,1fr);gap:var(--sp-5)}
+}

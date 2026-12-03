@@ -48,6 +48,18 @@
 .conv__rodape{padding-top:var(--sp-3);display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;justify-content:flex-end}
 .conv__rodape a{color:var(--petrol-dark);text-decoration:underline;text-underline-offset:4px;text-transform:none;letter-spacing:0;font-size:var(--fs-small);min-height:44px;display:inline-flex;align-items:center}
 
+/* variante "form" (página do proprietário, 03/12/2026): o painel da direita traz um formulário de verdade no lugar
+   da lista de benefícios. Os campos (.campo, de contato.css) perdem o cartão próprio; em telas largas ficam dois por
+   linha; o botão de enviar ocupa a largura toda, com a seta à direita, como o botão do convite. */
+.conv__depois{margin:0;font-size:var(--fs-body);line-height:1.5}
+.conv--form .conv__painel{min-height:0}
+.conv--form .conv__marca img{width:20px;height:auto}
+.conv__form.form{background:none;border:0;border-radius:0;padding:0;display:grid;gap:var(--sp-4)}
+.conv__form select{width:100%;min-height:48px;padding:0 var(--sp-4);border:1px solid var(--line);border-radius:var(--radius-md);background:#fff;color:var(--text);font:inherit;font-size:16px}
+.conv__form select:focus{outline:none;border-color:var(--petrol);box-shadow:0 0 0 3px rgba(184,155,77,.35)}
+.conv__form .conv__enviar{align-self:stretch;width:100%;justify-content:space-between;gap:var(--sp-4);margin-top:var(--sp-2)}
+.conv__enviar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--mo-base) var(--ease)}
+
 /* variante "emenda" (home): sem a abertura das margens e com o mesmo fundo da faixa de cima (creme no celular,
    creme acinzentado no computador, onde a faixa do proprietário tem fundo próprio) */
 .conv--emenda{background:var(--cream);clip-path:none}
@@ -62,9 +74,11 @@
 @keyframes conv-pisca{50%{opacity:.3}}
 
 @media (hover:hover){
-  .conv__caixa .btn:hover svg{transform:translate(2px,-2px)}
+  .conv__caixa .btn:hover svg,.conv__enviar:hover svg{transform:translate(2px,-2px)}
 }
 @media (min-width:640px){
+  .conv__form.form{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--sp-4)}
+  .conv__form .campo:nth-of-type(5),.conv__form .conv__enviar{grid-column:1 / -1}
   /* lista e cartão alinhados ao texto do pedido (40px = avatar + espaço), como no design system */
   .conv__lista{padding-left:40px}
   .conv__chamada{padding:var(--sp-7) var(--sp-6)}

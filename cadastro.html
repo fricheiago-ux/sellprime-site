@@ -16,19 +16,24 @@
 <meta property="og:url" content="https://sellprimeimoveis.com.br/cadastro.html">
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="assets/fonts/fraunces-italic.woff2?v=1" as="font" type="font/woff2" crossorigin>
-<!-- a mesma página serve ao corretor e ao proprietário (cadastro.html?perfil=proprietario): só a foto muda.
+<!-- ?perfil=escolher (03/12/2026): tela de escolha de perfil, para onde vão "Entrar" e "Criar conta" do cabeçalho
+     (reunião de 23/11: a escolha vem antes do login). Mostra os três perfis no lugar do formulário (cadastro.css).
+     A mesma página serve ao corretor, ao proprietário (?perfil=proprietario) e ao comprador (?perfil=comprador, 02/12/2026):
+     só a foto muda (comprador e proprietário veem um imóvel).
      O preload da foto é escolhido aqui, antes de tudo, para não baixar a foto do outro perfil. -->
-<script>(()=>{const p=new URLSearchParams(location.search).get('perfil')==='proprietario';document.documentElement.dataset.perfil=p?'proprietario':'corretor';
+<script>(()=>{const q=new URLSearchParams(location.search).get('perfil'),p=q==='proprietario'||q==='comprador'||q==='escolher';document.documentElement.dataset.perfil=p?q:'corretor';
 const l=document.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';
-if(p){l.href='assets/img/imoveis/cobertura-moema-sp/fachada.webp?v=1';l.imageSrcset='assets/img/imoveis/cobertura-moema-sp/fachada-thumb.webp?v=1 800w, assets/img/imoveis/cobertura-moema-sp/fachada.webp?v=1 1800w'}
+/* comprador vê a sala de um apartamento; proprietário e a escolha de perfil, a fachada de um prédio (03/12/2026) */
+const f=window.CAD_FOTO='assets/img/imoveis/'+(q==='comprador'?'predio-pinheiros-sp/sala':'cobertura-moema-sp/fachada');
+if(p){l.href=f+'.webp?v=1';l.imageSrcset=f+'-thumb.webp?v=1 800w, '+f+'.webp?v=1 1800w'}
 else{l.href='assets/img/cadastro/corretor-1200.webp?v=1';l.imageSrcset='assets/img/cadastro/corretor-700.webp?v=1 700w, assets/img/cadastro/corretor-1200.webp?v=1 1200w'}
 l.imageSizes='(min-width:900px) 50vw, 100vw';document.head.appendChild(l)})()</script>
 <link rel="icon" href="assets/img/marca/favicon.svg?v=1" type="image/svg+xml">
 <link rel="icon" href="assets/img/marca/favicon-32.png?v=1" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/marca/apple-touch-icon.png?v=1">
 <link rel="stylesheet" href="assets/css/design-system/tokens.css?v=5">
-<link rel="stylesheet" href="assets/css/design-system/base.css?v=5">
-<link rel="stylesheet" href="assets/css/site/cadastro.css?v=2">
+<link rel="stylesheet" href="assets/css/design-system/base.css?v=6">
+<link rel="stylesheet" href="assets/css/site/cadastro.css?v=3">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="cad-body">
@@ -43,10 +48,11 @@ l.imageSizes='(min-width:900px) 50vw, 100vw';document.head.appendChild(l)})()</s
     <script>/* a foto é posta aqui (e não no HTML) para o navegador baixar só a do perfil: corretor, ou, com
        ?perfil=proprietario, um imóvel imponente */
     (()=>{const i=document.getElementById('cad-img');
-    if(document.documentElement.dataset.perfil==='proprietario'){
-      i.srcset='assets/img/imoveis/cobertura-moema-sp/fachada-thumb.webp?v=1 800w, assets/img/imoveis/cobertura-moema-sp/fachada.webp?v=1 1800w';
-      i.src='assets/img/imoveis/cobertura-moema-sp/fachada.webp?v=1';i.width=1800;i.height=1208;
-      i.alt='Torre residencial com terraços e jardins ao pôr do sol (imagem ilustrativa)';i.classList.add('cad__foto--imovel')}
+    if(document.documentElement.dataset.perfil!=='corretor'){
+      const f=window.CAD_FOTO,comp=document.documentElement.dataset.perfil==='comprador';
+      i.srcset=f+'-thumb.webp?v=1 800w, '+f+'.webp?v=1 1800w';
+      i.src=f+'.webp?v=1';i.width=1800;i.height=1208;
+      i.alt=comp?'Sala de apartamento com janelas amplas e vista para a cidade (imagem ilustrativa)':'Torre residencial com terraços e jardins ao pôr do sol (imagem ilustrativa)';i.classList.add('cad__foto--imovel')}
     else{i.srcset='assets/img/cadastro/corretor-700.webp?v=1 700w, assets/img/cadastro/corretor-1200.webp?v=1 1200w';i.src='assets/img/cadastro/corretor-1200.webp?v=1'}})()</script>
     <noscript><img src="assets/img/cadastro/corretor-1200.webp?v=1" alt="Corretor da SellPrime com camisa polo da marca" width="1200" height="1490"></noscript>
     <a class="cad__logo" href="index.html" aria-label="SellPrime, voltar ao site"><img src="assets/img/marca/logo-recorte-cream.svg" alt="SellPrime" width="95" height="40"></a>
@@ -60,6 +66,15 @@ l.imageSizes='(min-width:900px) 50vw, 100vw';document.head.appendChild(l)})()</s
         <h1 class="h3" id="cad-titulo" data-cadastro="Crie sua conta" data-entrar="Entre na sua conta">Crie sua conta</h1>
         <p class="cad__sub" id="cad-sub" data-cadastro="Comece gratuitamente e conheça as ferramentas da plataforma." data-entrar="Bom ter você de volta.">Comece gratuitamente e conheça as ferramentas da plataforma.</p>
       </header>
+
+      <!-- escolha de perfil: só aparece com ?perfil=escolher. Cada opção leva ao formulário do perfil (cadastro.js mantém o modo "entrar") -->
+      <nav class="cad__perfis" id="cad-perfis" aria-label="Escolha o seu perfil">
+        <a href="cadastro.html?perfil=comprador"><b>Sou comprador</b><span>Guarde favoritos e receba alertas de imóveis</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="cadastro.html?perfil=proprietario"><b>Sou proprietário</b><span>Anuncie e acompanhe o seu imóvel</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="cadastro.html?perfil=corretor"><b>Sou corretor</b><span>Leads, páginas de imóveis, rede de corretores e CRM</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </nav>
+      <!-- perfil escolhido, com atalho para trocar (texto posto por cadastro.js) -->
+      <p class="cad__perfil" id="cad-perfil" hidden></p>
 
       <form class="cad__form" id="cad-form" novalidate aria-labelledby="cad-titulo">
         <div class="campo">
@@ -75,6 +90,7 @@ l.imageSizes='(min-width:900px) 50vw, 100vw';document.head.appendChild(l)})()</s
           </div>
           <span class="campo__erro" data-erro-de="c-senha" role="alert"></span>
         </div>
+        <div class="aceite"><label><input type="checkbox" id="c-aceite" name="aceite" required><span>Li e concordo com a <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a>.</span></label><span class="campo__erro" data-erro-de="c-aceite" role="alert"></span></div>
         <button class="btn cad__enviar" type="submit" data-cadastro="Criar conta" data-entrar="Entrar">Criar conta</button>
       </form>
 
@@ -93,6 +109,6 @@ l.imageSizes='(min-width:900px) 50vw, 100vw';document.head.appendChild(l)})()</s
   </div>
 </main>
 
-<script src="assets/js/site/cadastro.js?v=2" defer></script>
+<script src="assets/js/site/cadastro.js?v=5" defer></script>
 </body>
 </html>

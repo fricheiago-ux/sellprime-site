@@ -50,6 +50,8 @@ const liga=()=>{if(!rodando&&!pausado&&visivel&&!document.hidden){ult=performanc
 cards.forEach(c=>c.z-=DIST*.35);cards.forEach(c=>{if(c.z<-DIST)c.z+=DIST});
 if(reduzido){cards.forEach((c,k)=>c.z=-300-k*220);desenha();sec.classList.add('is-texto');document.getElementById('corr-pausa').hidden=true;return}
 desenha();
+/* segurança: o título (e, na home, a busca) aparece mesmo se a animação não rodar (aba em segundo plano, aparelho lento) */
+setTimeout(()=>sec.classList.add('is-texto'),1500);
 new IntersectionObserver(es=>{visivel=es[0].isIntersecting;liga()}).observe(sec);
 document.addEventListener('visibilitychange',liga);
 const bp=document.getElementById('corr-pausa');

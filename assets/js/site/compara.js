@@ -4,13 +4,16 @@
    2. Depois disso, a pessoa arrasta a alça para onde quiser (mouse ou dedo), clica/toca em qualquer ponto da
       cortina para levar a alça até lá, ou usa as setas do teclado com a alça em foco.
    Se a pessoa mexer antes da animação, a animação não roda mais. Movimento reduzido: sem animação, alça no meio.
+   03/12/2026: a cortina é só na imagem; o texto ao lado troca quando a alça passa do meio (data-lado na caixa).
    --fecha (CSS) é quanto do "depois" ainda está coberto, da direita para a esquerda: 100% = só o antes. */
 (()=>{
 const c=document.getElementById('compara'),alca=document.getElementById('compara-alca');if(!c||!alca)return;
+const caixa=document.getElementById('compara-caixa');
 const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(x,a=0,b=100)=>Math.max(a,Math.min(b,x));
 let pos=0,mexeu=false,animou=false,raf=0;
 function poe(p){pos=clamp(p);c.style.setProperty('--fecha',(100-pos).toFixed(2)+'%');
+  if(caixa)caixa.dataset.lado=pos>=50?'depois':'antes'; /* o texto ao lado acompanha a imagem que aparece mais */
   alca.setAttribute('aria-valuenow',Math.round(pos));alca.setAttribute('aria-valuetext',pos<15?'Antes':pos>85?'Com a SellPrime':'Metade antes, metade depois')}
 poe(reduz?50:0);
 

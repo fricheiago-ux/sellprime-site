@@ -4,8 +4,10 @@
    - depois de rolar (classe .is-rolado, posta por header.js): creme translúcido com desfoque do que passa por baixo,
      texto e logo petróleo. A troca leva 0,3 s. A tipografia é a mesma nos dois estados.
    O desfoque é do fundo (backdrop-filter), num elemento parado: não pesa como o blur em elemento animado.
-   Computador (900+): cinco tópicos à direita (Imóveis, Plataforma, Quem somos, Sou corretor, Sou proprietário), cada um com
-   submenu (abre com o mouse; no teclado e no toque, pela setinha). Celular: menu de tela cheia com os mesmos grupos. */
+   Computador (900+), desde 02/12/2026 (reunião de 23/11): um grupo por público (Sou comprador, Sou proprietário,
+   Sou corretor), Quem somos, Blog, o coração dos favoritos e o botão "Entrar / Cadastre-se", que abre a escolha de perfil.
+   Os submenus abrem com o mouse; no teclado e no toque, pela setinha. Celular: menu de tela cheia com os mesmos grupos,
+   e a escolha de perfil no alto. */
 .skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--petrol-dark);color:var(--cream);padding:var(--sp-3) var(--sp-4);border-radius:var(--radius-md)}
 .skip:focus{left:8px}
 .site-header{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--header-h);color:var(--cream);background:rgba(20,58,70,.97);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid rgba(243,240,233,.14);transition:background .3s,color .3s,border-color .3s}
@@ -27,16 +29,23 @@
 .nav__abre{width:24px;height:44px;display:grid;place-items:center;border:0;background:transparent;color:inherit;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
 .nav__abre svg{width:10px;height:8px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--mo-base) var(--ease)}
 
-/* "Sou corretor" e "Sou proprietário": botões arredondados em destaque (pedido do Iago, 23/11/2026).
-   Corretor cheio, proprietário só com contorno; o botão da página em que a pessoa está também fica cheio.
-   No topo (fundo azul) o cheio é creme com texto petróleo; depois de rolar (fundo creme) o cheio é petróleo com texto creme. */
-.nav__grupo--perfil{margin-left:var(--sp-2);border:1px solid currentColor;border-radius:var(--radius-pill);padding-left:var(--sp-4);transition:background .3s,color .3s,border-color .3s}
-.nav__grupo--perfil+.nav__grupo--perfil{margin-left:calc(var(--sp-3) - var(--sp-5))}
-.nav__grupo--perfil .nav__link{font-weight:600}
-.nav__grupo--perfil .nav__link::after{display:none}
-.nav__grupo--perfil .nav__abre{width:34px}
-.nav__grupo--cheio,.nav__grupo--perfil.is-atual{background:var(--cream);color:var(--petrol-dark);border-color:var(--cream)}
-.is-rolado .nav__grupo--cheio,.is-rolado .nav__grupo--perfil.is-atual{background:var(--petrol-dark);color:var(--cream);border-color:var(--petrol-dark)}
+/* conta (03/12/2026, no padrão dos portais): "Entrar" é um link simples, um pouco mais forte que os outros, e
+   "Criar conta" é o único botão em destaque do cabeçalho. No topo (fundo azul) o botão é creme com texto petróleo;
+   depois de rolar (fundo creme), petróleo com texto creme. Os dois levam à escolha de perfil em cadastro.html. */
+.nav__grupo--conta{margin-left:var(--sp-2)}
+.nav__entra{font-weight:600}
+.nav__criar{height:40px;display:inline-flex;align-items:center;padding:0 var(--sp-4);border-radius:var(--radius-pill);background:var(--cream);color:var(--petrol-dark);font:600 var(--fs-body)/1 var(--font-body);white-space:nowrap;text-decoration:none;transition:background .3s,color .3s}
+.is-rolado .nav__criar{background:var(--petrol-dark);color:var(--cream)}
+.nav__criar:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* entre 900 e 1279px só o botão "Entrar" (--medio); de 1280 em diante, "Entrar" + "Criar conta" (--largo) */
+.nav__grupo--largo{display:none}
+
+/* coração dos favoritos: contorno; o número aparece quando houver imóvel guardado (favoritos.js, etapa 5) */
+.nav__fav{width:40px;position:relative}
+.nav__fav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.nav__grupo.is-aberto>.nav__fav svg{transform:none}
+.fav-conta{position:absolute;top:6px;right:2px;min-width:16px;height:16px;padding:0 4px;border-radius:var(--radius-pill);background:var(--gold);color:var(--petrol-dark);font:600 var(--fs-micro)/16px var(--font-body);text-align:center}
+.nav__fav:has(.fav-conta:not([hidden])) svg{fill:currentColor}
 
 /* submenu: cartão creme que desce do grupo (a faixa transparente em cima evita fechar no caminho do mouse) */
 .sub{position:absolute;top:100%;left:0;padding-top:12px;min-width:300px;color:var(--petrol-dark);visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity var(--mo-base) var(--ease),transform var(--mo-base) var(--ease),visibility 0s linear var(--mo-base)}
@@ -65,15 +74,104 @@
 .mp ul{list-style:none;margin:var(--sp-2) 0 0;padding:0}
 .mp ul a{display:flex;align-items:center;min-height:44px;font-size:var(--fs-body);color:var(--text-muted);text-decoration:none}
 
+/* cartão com título (favoritos): o mesmo cartão creme dos submenus */
+.sub__caixa{padding:var(--sp-4);background:var(--cream);border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:0 24px 48px -20px rgba(12,35,43,.45)}
+.sub__caixa ul{padding:0;background:none;border:0;box-shadow:none;margin-top:var(--sp-3)}
+.sub__caixa ul a{padding:var(--sp-3)}
+.sub__titulo{margin:0;font:600 14px/1.3 var(--font-body);color:var(--petrol-dark)}
+.sub__vazio{margin:var(--sp-1) 0 0;font-size:var(--fs-small);line-height:1.4;color:var(--text-muted)}
+.sub--fav{min-width:280px}
+
+/* celular: "Criar conta" e "Entrar" lado a lado, no alto do menu */
+.mp--conta{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3)}
+.mp--conta a{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--petrol-dark);border-radius:var(--radius-pill);font:600 var(--fs-body)/1 var(--font-body);color:var(--petrol-dark);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.mp--conta .mp__criar{background:var(--petrol-dark);color:var(--cream)}
+
+/* FAVORITOS (etapa 5, 03/12/2026; lógica em favoritos.js)
+   - lista (cartão do coração no computador e janela no celular): miniatura, nome, bairro e um "x" para tirar;
+   - coração do celular, ao lado do menu (some a partir de 900px, onde o coração fica no menu);
+   - coração dos cartões de imóvel (.fav-btn), no canto da foto;
+   - aviso depois do 2º favorito (.fava). */
+.sub__fav-lista{list-style:none;margin:var(--sp-3) 0 0;padding:0;display:grid;gap:var(--sp-1);max-height:min(60vh,420px);overflow-y:auto}
+.sub .sub__fav-lista{padding:0;border:0;box-shadow:none;background:none}
+.favl{display:flex;align-items:center;gap:var(--sp-2)}
+.favl__link{flex:1;min-width:0;display:flex!important;align-items:center;gap:var(--sp-3);padding:var(--sp-2)!important;border-radius:var(--radius-md);text-decoration:none;color:var(--petrol-dark)}
+.favl__link img{flex:none;width:64px;height:48px;object-fit:cover;border-radius:8px;background:var(--cream-2)}
+.favl__txt{display:grid;gap:2px;min-width:0}
+.favl__txt b{font:600 14px/1.3 var(--font-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.favl__txt span{font-size:var(--fs-small);color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.favl__tirar{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--text-muted);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.favl__tirar svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.favl__tirar:focus-visible,.favl__link:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.sub--fav{min-width:340px}
+.fav-movel{position:relative;display:grid;place-items:center;width:44px;height:44px;margin-left:auto;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fav-movel svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.fav-movel:has(.fav-conta:not([hidden])) svg{fill:currentColor}
+.fav-movel .fav-conta{top:4px;right:2px}
+.fav-movel:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.fav-janela{width:min(420px,calc(100vw - var(--sp-5)));max-height:calc(100dvh - var(--sp-6));padding:var(--sp-5);border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--cream);color:var(--text);box-shadow:0 34px 60px -30px rgba(12,35,43,.6);overflow-y:auto}
+.fav-janela::backdrop{background:rgba(12,35,43,.55)}
+.fav-janela__topo{display:flex;align-items:center;justify-content:space-between;margin:calc(var(--sp-2) * -1) calc(var(--sp-2) * -1) 0 0}
+.fav-janela__titulo{margin:0;font:300 var(--fs-h4)/1.15 var(--font-title);color:var(--petrol-dark)}
+.fav-janela__x{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--petrol-dark);cursor:pointer}
+.fav-janela__x svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.fav-janela .sub__fav-lista{max-height:none}
+.fav-janela__conta{display:inline-flex;align-items:center;min-height:44px;margin-top:var(--sp-3);color:var(--petrol);font-size:var(--fs-small);font-weight:500;text-decoration:underline;text-underline-offset:4px}
+.fav-btn{position:absolute;z-index:3;top:var(--sp-3);right:var(--sp-3);display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:rgba(243,240,233,.94);color:var(--petrol-dark);cursor:pointer;box-shadow:0 6px 16px -8px rgba(12,35,43,.55);-webkit-tap-highlight-color:transparent;transition:transform var(--mo-fast) var(--ease)}
+.fav-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;transition:fill var(--mo-fast) var(--ease)}
+.fav-btn[aria-pressed=true] svg{fill:var(--gold);stroke:var(--gold)}
+.fav-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.fav-btn:active{transform:scale(.9)}
+/* SETAS DE FOTOS NOS CARTÕES (fotos-card.js, 03/12/2026): uma de cada lado da foto, por cima do link do cartão, e
+   pontinhos embaixo. --fc-y (meio da foto) e --fc-b (pé da foto) são medidos pelo JS. Só aparecem com o mouse em
+   cima; em tela de toque ficam sempre visíveis. */
+.fc-seta{position:absolute;z-index:4;top:var(--fc-y,30%);display:grid;place-items:center;width:32px;height:32px;margin-top:-16px;padding:0;border:0;border-radius:50%;background:rgba(243,240,233,.95);color:var(--petrol-dark);cursor:pointer;box-shadow:0 6px 16px -8px rgba(12,35,43,.6);opacity:0;transition:opacity var(--mo-fast) var(--ease),transform var(--mo-fast) var(--ease);-webkit-tap-highlight-color:transparent}
+.fc-seta svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fc-seta--esq{left:8px}.fc-seta--esq svg{rotate:180deg}
+.fc-seta--dir{right:8px}
+.fc-pontos{position:absolute;z-index:3;left:0;right:0;top:calc(var(--fc-b,60%) - 16px);display:flex;justify-content:center;gap:4px;pointer-events:none;opacity:0;transition:opacity var(--mo-fast) var(--ease)}
+.fc-pontos i{width:5px;height:5px;border-radius:50%;background:rgba(243,240,233,.55)}
+.fc-pontos i.is-on{background:var(--cream)}
+.fava{width:min(400px,calc(100vw - var(--sp-5)));padding:var(--sp-6) var(--sp-5);border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--cream);color:var(--text);text-align:center;box-shadow:0 34px 60px -30px rgba(12,35,43,.6)}
+.fava[open]{display:grid;gap:var(--sp-3);justify-items:center}
+.fava::backdrop{background:rgba(12,35,43,.55)}
+.fava__ico{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--petrol-dark)}
+.fava__ico svg{width:28px;height:28px;fill:var(--gold);stroke:var(--gold)}
+.fava__titulo{margin:0;font:300 var(--fs-h4)/1.15 var(--font-title);color:var(--petrol-dark)}
+.fava p{margin:0;color:var(--text-muted)}
+.fava .btn{justify-self:stretch}
+
+/* toque: seta de 36px com área de toque de 48px (o ::before estende a área sem aumentar o desenho) */
+.fc-seta::before{content:"";position:absolute;inset:-6px}
+@media (hover:none){.fc-seta{opacity:.95;width:36px;height:36px;margin-top:-18px}.fc-pontos{opacity:1}}
 @media (hover:hover){
-  .nav__grupo--perfil:not(.nav__grupo--cheio):not(.is-atual):hover{background:var(--cream);color:var(--petrol-dark);border-color:var(--cream)}
-  .is-rolado .nav__grupo--perfil:not(.nav__grupo--cheio):not(.is-atual):hover{background:var(--petrol-dark);color:var(--cream);border-color:var(--petrol-dark)}
+  [data-fotos]:hover .fc-seta,[data-fotos]:hover .fc-pontos{opacity:1}
+  .fc-seta:hover{transform:scale(1.1)}
+  .favl__link:hover{background:var(--cream-2)}
+  .favl__tirar:hover{background:var(--cream-2);color:var(--petrol-dark)}
+  .fav-btn:hover{transform:scale(1.08)}
+  .nav__criar:hover{background:var(--gold);color:var(--petrol-dark)}
   .nav__link:hover::after{width:100%}
   .sub a:hover{background:var(--cream-2)}
   .mp ul a:hover{color:var(--petrol-dark)}
 }
 @media (min-width:900px){
   .site-header__nav{display:flex;align-items:center}
-  .menu-btn,.menu-painel{display:none!important}
+  /* 900 a 1279px: tudo mais junto, para o menu caber numa linha já em 900px (medido em 03/12/2026) */
+  .site-header__in{gap:var(--sp-3)}
+  .nav{gap:var(--sp-2)}
+  .nav__abre:not(.nav__fav){width:20px}
+  .nav__grupo--conta{margin-left:0}
+  .nav__criar{padding:0 var(--sp-3)}
+  .menu-btn,.menu-painel,.fav-movel{display:none!important}
+}
+@media (min-width:1280px){
+  .site-header__in{gap:var(--sp-4)}
+  .nav{gap:var(--sp-5)}
+  .nav__abre:not(.nav__fav){width:24px}
+  .nav__grupo--conta{margin-left:var(--sp-2)}
+  .nav__criar{padding:0 var(--sp-4)}
+  .nav__grupo--largo{display:flex}
+  .nav__grupo--medio{display:none}
 }
 @media (prefers-reduced-motion:reduce){.sub,.nav__link::after,.site-header{transition:none}}

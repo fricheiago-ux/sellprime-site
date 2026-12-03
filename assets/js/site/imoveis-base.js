@@ -34,3 +34,57 @@ window.SELLPRIME_BASE=[
 {id:'apto-batel',titulo:'Apartamento Batel',tipo:'Apartamento',fin:'venda',bairro:'Batel',cidade:'Curitiba',uf:'PR',preco:1320000,area:96,quartos:3,suites:1,vagas:2,desc:'Apartamento de alto padrão em bairro nobre, com ótima planta e áreas de lazer.',destaques:['Planta funcional', 'Bairro nobre', 'Lazer completo'],fotos:['foto-1', 'foto-2', 'foto-3']},
 {id:'loft-savassi',titulo:'Loft Savassi',tipo:'Loft',fin:'venda',bairro:'Savassi',cidade:'Belo Horizonte',uf:'MG',preco:890000,area:72,quartos:1,suites:1,vagas:1,desc:'Loft com pé-direito duplo, grande janela e acabamento sóbrio, no coração da Savassi.',destaques:['Pé-direito duplo', 'Grande janela', 'Localização central'],fotos:['foto-1', 'foto-2', 'foto-3']},
 ];
+/* CAMPOS DE REFINO DA BUSCA (02/12/2026, ajustes da reunião de 23/11): suites, banheiros, lazer (condomínio com área
+   de lazer), piscina, andar (0 = térreo ou casa; null = terreno) e cond (itens do condomínio: academia, churrasqueira,
+   elevador, playground, portaria, salao). ILUSTRATIVOS como o resto da base, escolhidos para combinar com a descrição
+   de cada imóvel. Ficam num bloco separado para não mexer nas linhas acima; quando o CRM entrar, vêm de lá.
+   Só onde o imóvel já tinha "suites", o valor de cima vale. */
+{const R={
+'casa-concreto-sp':{suites:2,banheiros:5,lazer:false,piscina:false,andar:0,cond:['churrasqueira']},
+'apto-savassi-mg':{suites:1,banheiros:2,lazer:false,piscina:false,andar:4,cond:['elevador','portaria']},
+'predio-ipanema-rj':{suites:2,banheiros:3,lazer:false,piscina:false,andar:7,cond:['elevador','portaria']},
+'torre-goiania-go':{suites:3,banheiros:4,lazer:true,piscina:true,andar:18,cond:['academia','churrasqueira','elevador','playground','portaria','salao']},
+'apto-asa-sul-df':{suites:0,banheiros:1,lazer:false,piscina:false,andar:3,cond:['elevador']},
+'predio-pinheiros-sp':{suites:1,banheiros:2,lazer:true,piscina:true,andar:12,cond:['academia','elevador','portaria','salao']},
+'casa-jardim-america-go':{suites:1,banheiros:2,lazer:false,piscina:false,andar:0,cond:['churrasqueira']},
+'apto-barra-ba':{suites:1,banheiros:2,lazer:true,piscina:false,andar:6,cond:['elevador','playground','portaria','salao']},
+'cobertura-moema-sp':{suites:4,banheiros:6,lazer:true,piscina:true,andar:20,cond:['academia','churrasqueira','elevador','portaria','salao']},
+'apto-tatuape-sp':{suites:0,banheiros:1,lazer:true,piscina:true,andar:9,cond:['academia','churrasqueira','elevador','playground','portaria','salao']},
+'apto-alto-da-lapa':{banheiros:2,lazer:true,piscina:true,andar:8,cond:['academia','churrasqueira','elevador','playground','portaria','salao']},
+'casa-jardim-das-figueiras':{banheiros:4,lazer:false,piscina:true,andar:0,cond:['churrasqueira']},
+'cobertura-jurere':{banheiros:5,lazer:false,piscina:true,andar:4,cond:['churrasqueira','elevador','portaria']},
+'casa-alphaville':{banheiros:7,lazer:true,piscina:true,andar:0,cond:['academia','churrasqueira','playground','portaria','salao']},
+'apto-ipanema':{banheiros:3,lazer:false,piscina:false,andar:5,cond:['elevador','portaria']},
+'terreno-campos-do-jordao':{banheiros:0,lazer:false,piscina:false,andar:null,cond:[]},
+'studio-pinheiros':{banheiros:1,lazer:true,piscina:false,andar:10,cond:['academia','elevador','portaria']},
+'casa-serra-teresopolis':{banheiros:3,lazer:false,piscina:false,andar:0,cond:['churrasqueira']},
+'apto-batel':{banheiros:2,lazer:true,piscina:true,andar:11,cond:['academia','churrasqueira','elevador','playground','portaria','salao']},
+'loft-savassi':{banheiros:1,lazer:false,piscina:false,andar:3,cond:['elevador','portaria']}};
+window.SELLPRIME_BASE.forEach(i=>{const x=R[i.id];if(!x)return;Object.keys(x).forEach(k=>{if(i[k]===undefined)i[k]=x[k]})})}
+
+/* ITENS DO IMÓVEL E DO CONDOMÍNIO (03/12/2026, pedido do Iago: lista completa com ícones, como ZAP e MySide).
+   ILUSTRATIVOS como o resto desta base, escritos para combinar com a descrição e as fotos de cada um.
+   im: itens do próprio imóvel; cond: o que o condomínio oferece (vazio = casa de rua, sem condomínio).
+   Os nomes e ícones de cada chave ficam em imovel.js (ITENS). Vista sai do campo da base. "Sol" não entra mais (03/12/2026); no lugar, cada imóvel que tinha sol ganhou um item comum em anúncio (lavabo, aquecimento a gás, piso de madeira, marcenaria, garagem coberta). */
+window.SELLPRIME_ITENS={
+'casa-concreto-sp':{im:['lavabo','jardim','varanda','cozinha_int','closet','churrasqueira','ar'],cond:[]},
+'apto-savassi-mg':{im:['aquecimento','armarios','servico'],cond:['portaria','elevador','salao']},
+'predio-ipanema-rj':{im:['lavabo','varanda','armarios','servico','ar'],cond:['portaria','elevador']},
+'torre-goiania-go':{im:['lavabo','gourmet','churrasqueira','cozinha_int','closet','ar'],cond:['portaria','elevador','piscina','academia','salao','playground']},
+'apto-asa-sul-df':{im:['madeira','armarios','servico'],cond:['portaria','elevador']},
+'predio-pinheiros-sp':{im:['marcenaria','varanda','armarios','cozinha_int','ar'],cond:['portaria','elevador','academia','bicicletario']},
+'casa-jardim-america-go':{im:['garagem','quintal','churrasqueira','servico','armarios'],cond:[]},
+'apto-barra-ba':{im:['aquecimento','varanda','servico','armarios'],cond:['portaria','elevador']},
+'cobertura-moema-sp':{im:['lavabo','terraco','piscina_priv','pe_direito','closet','gourmet','ar'],cond:['portaria','elevador','academia','seguranca']},
+'apto-tatuape-sp':{im:['aquecimento','servico','armarios'],cond:['portaria','elevador','salao','playground']},
+'apto-alto-da-lapa':{im:['gourmet','cozinha_int','varanda'],cond:['portaria','elevador','piscina','academia','salao','playground','pet']},
+'casa-jardim-das-figueiras':{im:['piscina_priv','jardim','churrasqueira','escritorio'],cond:[]},
+'cobertura-jurere':{im:['terraco','piscina_priv','closet','ar'],cond:['portaria','elevador']},
+'casa-alphaville':{im:['closet','gourmet','piscina_priv','jardim','escritorio'],cond:['seguranca','portaria','quadra','academia','playground','salao']},
+'apto-ipanema':{im:['varanda','armarios','ar'],cond:['portaria','elevador']},
+'terreno-campos-do-jordao':{im:['plano','apoio'],cond:[]},
+'studio-pinheiros':{im:['mobiliado','ar'],cond:['portaria','elevador','academia','bicicletario']},
+'casa-serra-teresopolis':{im:['lareira','varanda','jardim','churrasqueira'],cond:[]},
+'apto-batel':{im:['armarios','servico','gourmet'],cond:['portaria','elevador','piscina','academia','salao','playground']},
+'loft-savassi':{im:['pe_direito','cozinha_int','ar'],cond:['portaria','elevador']}
+};

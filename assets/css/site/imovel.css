@@ -1,39 +1,294 @@
-/* Página de um imóvel (exemplo ilustrativo): foto grande, ficha, descrição, galeria e chamada para anunciar. */
+/* Página de um imóvel (para o comprador). Formato dos portais (ZAP, Viva Real, QuintoAndar, MySide, Airbnb, 03/12/2026):
+   fotos grandes no topo (mosaico mais largo que o texto), e embaixo duas colunas: informações à esquerda e um cartão
+   com preço e botões à direita, que acompanha a rolagem. Antes era tudo numa coluna só e o Iago achou "espremido".
+   Celular: carrossel de fotos de ponta a ponta e uma coluna, com o cartão logo depois do título. */
+.wrap--larga{--maxw:1440px}
 .im{padding:calc(var(--header-h) + var(--sp-6)) 0 var(--sp-8)}
 .im__voltar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-3);margin-bottom:var(--sp-5);font-size:14px}
 .im__voltar a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:5px}
 .im__aviso{color:var(--text-muted);font-size:13px}
-.im__capa{position:relative;margin:0;border-radius:24px;overflow:hidden;box-shadow:0 34px 60px -34px rgba(12,35,43,.55);background:var(--cream-2)}
-.im__capa img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;display:block}
-.im__topo{display:grid;gap:var(--sp-5);margin-top:var(--sp-6)}
+.im__voltar{margin-bottom:var(--sp-4)}
+/* fotos: celular = carrossel que desliza (cada foto ocupa quase a tela, a próxima aparece na beirada) */
+.im__fotos{position:relative}
+.im__mosaico{display:flex;gap:var(--sp-2);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(var(--gutter) * -1);padding-inline:var(--gutter);scroll-padding-inline:var(--gutter)}
+.im__mosaico::-webkit-scrollbar{display:none}
+.im__foto{position:relative;flex:0 0 88%;margin:0;padding:0;border:0;border-radius:18px;overflow:hidden;background:var(--cream-2);scroll-snap-align:start;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.im__foto img{transition:transform var(--mo-slow) var(--ease)}
+.im__foto:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
+.im__foto img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+/* grade de baixo: celular = uma coluna (título, cartão, informações) */
+.im__grade{display:grid;gap:var(--sp-6);margin-top:var(--sp-6);grid-template-areas:"cabeca" "card" "info"}
+.im__cabeca{grid-area:cabeca}.im__card{grid-area:card}.im__info{grid-area:info;min-width:0}
+.im__card{display:grid;gap:var(--sp-3);padding:var(--sp-5);border:1px solid var(--line);border-radius:var(--radius-lg);background:#fff;box-shadow:0 24px 48px -36px rgba(12,35,43,.45)}
+.im__card .im__sub{margin-bottom:0}
+.im__nota{font-size:var(--fs-small);color:var(--text-muted)}
 .im__titulo{font:400 var(--fs-h2)/1.02 var(--font-title);font-style:italic;letter-spacing:-.02em}
 .im__local{font:500 11px/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);margin-top:var(--sp-3)}
-.im__preco{font:400 clamp(30px,4vw,44px)/1 var(--font-title);font-style:italic}
-.im__ficha{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-4);margin:var(--sp-6) 0 0;padding:var(--sp-5) 0;border-block:1px solid var(--line)}
+.im__preco{font:400 clamp(30px,4vw,44px)/1 var(--font-title)} /* sem itálico (pedido do Iago, 03/12/2026) */
+.im__ficha{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-4);margin:0;padding:var(--sp-5) 0;border-block:1px solid var(--line)}
 .im__ficha dt{font:500 11px/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px}
 .im__ficha dd{margin:0;font:400 28px/1 var(--font-title)}
 .im__corpo{display:grid;gap:var(--sp-6);margin-top:var(--sp-6)}
 .im__desc{font-size:var(--fs-lead);line-height:1.55;color:var(--text-muted);max-width:32em}
 .im__sub{font:500 11px/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);margin-bottom:var(--sp-3)}
 .im__lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-3);font:400 24px/1.2 var(--font-title)}
-.im__galeria{display:grid;gap:var(--sp-4);margin-top:var(--sp-7)}
-.im__galeria img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px;display:block}
-.im__cta{margin-top:var(--sp-8);padding:var(--sp-6) var(--sp-5);background:var(--cream-2);border:1px solid var(--line);border-radius:24px;display:grid;gap:var(--sp-4);align-items:center}
+/* "Gostou deste imóvel?": foto de fundo padrão, a mesma em todos os imóveis (gerada no Gemini em 03/12/2026, original em
+   entregas/). Véu creme vindo da esquerda para o texto ler bem; a foto aparece inteira à direita. Celular: versão de 800px. */
+.im__cta{position:relative;overflow:hidden;margin-top:var(--sp-8);padding:190px var(--sp-5) var(--sp-6);border:1px solid var(--line);border-radius:24px;display:grid;gap:var(--sp-4);align-items:center;align-content:end;
+ background:linear-gradient(180deg,rgba(243,240,233,0) 0%,rgba(243,240,233,0) 30%,rgba(243,240,233,.9) 46%,var(--cream) 58%),var(--cta-foto-p,url("../../img/imovel/banner-gostou-800.webp?v=1")) center 0/auto 330px no-repeat var(--cream)}
 .im__cta h2{font:400 var(--fs-h3)/1.05 var(--font-title);font-style:italic;letter-spacing:-.015em}
 .im__cta p{color:var(--text-muted)}
-.im__acoes{display:flex;flex-wrap:wrap;gap:var(--sp-3)}
-.im__mais{margin-top:var(--sp-8)}
-.im__mais h2{font:400 var(--fs-h3)/1.05 var(--font-title);font-style:italic;margin-bottom:var(--sp-5)}
-.im__maisgrade{display:grid;gap:var(--sp-5);list-style:none;margin:0;padding:0}
-.im__maisgrade a{display:block;text-decoration:none}
-.im__maisgrade img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px;display:block;transition:transform .8s var(--ease)}
-.im__maisgrade figure{margin:0;overflow:hidden;border-radius:18px}
-.im__maisgrade b{display:block;margin-top:var(--sp-3);font:400 22px/1.1 var(--font-title);font-style:italic}
-.im__maisgrade span{font:500 11px/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}
+.im__acoes{display:flex;flex-direction:column;gap:var(--sp-3)} /* celular, cartão (1280+) e galeria: um embaixo do outro */
+/* os três botões em balão, cores diferentes e com ícone (03/12/2026) */
+.im__acoes .btn{gap:var(--sp-2);text-align:center} /* o texto pode quebrar: "Anunciar imóvel como corretor" não cabia no cartão do celular */
+.im__acoes .ico{width:18px;height:18px}
+.btn--whats{background:#25D366;color:var(--petrol-dark);border-color:#25D366} /* verde oficial do WhatsApp; texto escuro para ler bem */
+.btn--whats .ico--zap{fill:currentColor;stroke:none;width:19px;height:19px}
+.btn--anunciar{background:#fff;color:var(--petrol-dark);border-color:var(--petrol-dark)}
 .im__nao{padding:var(--sp-8) 0;text-align:center;display:grid;gap:var(--sp-4);justify-items:center}
 /* "Onde fica": mapa animado (mapa-busca.js) */
 .im__onde{margin-top:var(--sp-6)}
 .im__mapa{height:clamp(260px,42vw,420px)}
-@media (hover:hover){.im__maisgrade a:hover img{transform:scale(1.04)}}
-@media (min-width:640px){.im__galeria{grid-template-columns:repeat(2,1fr)}.im__ficha{grid-template-columns:repeat(4,minmax(0,1fr))}.im__maisgrade{grid-template-columns:repeat(3,1fr)}}
-@media (min-width:900px){.im__topo{grid-template-columns:1fr auto;align-items:end}.im__corpo{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}.im__cta{grid-template-columns:1fr auto;padding:var(--sp-7)}}
+/* AGENDAR VISITA: <dialog> nativo (fica na camada de cima do navegador, sem depender de position:fixed).
+   Celular: quase a tela toda de largura, rola por dentro se o teclado apertar. Computador: cartão de 480px no centro. */
+.vis{width:min(480px,calc(100vw - var(--sp-5)));max-height:calc(100dvh - var(--sp-5));padding:var(--sp-6) var(--sp-5);border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--cream);color:var(--text);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 34px 60px -30px rgba(12,35,43,.6)}
+.vis::backdrop{background:rgba(12,35,43,.55)}
+.vis__x{position:absolute;top:var(--sp-3);right:var(--sp-3);display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--petrol-dark);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vis__x svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.vis__x:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
+.vis__passo{display:grid;gap:var(--sp-4);margin-top:var(--sp-2)}
+.vis__passo[hidden]{display:none}
+.vis__ok{outline:none;justify-items:center;text-align:center}
+.vis__titulo{font:300 var(--fs-h4)/1.15 var(--font-title);letter-spacing:-.01em}
+.vis__imovel{font-size:var(--fs-small);color:var(--text-muted);margin-top:var(--sp-1)}
+.vis__nota{font-size:var(--fs-small);color:var(--text-muted);text-align:center}
+:is(.vis,.ale) .campo{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+:is(.vis,.ale) .campo label{font-size:var(--fs-small);font-weight:500}
+:is(.vis,.ale) .campo__op{font-weight:400;color:var(--text-muted)}
+:is(.vis,.ale) .campo input,:is(.vis,.ale) .campo select{width:100%;min-width:0;min-height:48px;padding:0 var(--sp-4);border:1px solid var(--line);border-radius:var(--radius-md);background:#fff;color:var(--text);font:inherit;font-size:var(--fs-body);transition:border-color var(--mo-fast) var(--ease),box-shadow var(--mo-fast) var(--ease)}
+:is(.vis,.ale) .campo input:focus,:is(.vis,.ale) .campo select:focus{outline:none;border-color:var(--petrol);box-shadow:0 0 0 3px rgba(184,155,77,.35)}
+:is(.vis,.ale) .campo input[aria-invalid=true]{border-color:#9b3b2e}
+:is(.vis,.ale) .campo__erro{font-size:var(--fs-small);color:#9b3b2e}
+
+/* ---------- 03/12/2026: referências ZAP e MySide ---------- */
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.ico--esq{rotate:180deg}
+.im__fotobase{position:absolute;right:calc(12% + var(--gutter) * .76 + var(--sp-3)); /* celular: dentro da 1ª foto do carrossel (88% da largura) */ bottom:var(--sp-3);display:flex;gap:var(--sp-2)}
+.im__pilula{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:40px;min-width:40px;justify-content:center;padding:0 var(--sp-3);border:0;border-radius:999px;background:var(--cream);color:var(--petrol-dark);font:500 var(--fs-small)/1 var(--font-body);text-decoration:none;cursor:pointer;box-shadow:0 8px 20px -10px rgba(12,35,43,.5);-webkit-tap-highlight-color:transparent;transition:background var(--mo-fast) var(--ease),color var(--mo-fast) var(--ease)}
+.im__pilula .ico{width:16px;height:16px}
+.im__pilula:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.im__fotobase .im__pilula:not(.im__todas) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} /* celular: mapa e compartilhar só com ícone */
+.im__fotobase .im__pilula:not(.im__todas){padding:0}
+.im__onde{scroll-margin-top:calc(var(--header-h) + var(--sp-5))}
+/* favoritar e compartilhar: discretos, no canto da foto grande (no lugar do selo "Imóvel prime") */
+.im__fotoacoes{position:absolute;left:calc(var(--gutter) + var(--sp-3));top:var(--sp-3);display:flex;gap:var(--sp-2)}
+.im__redondo{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(243,240,233,.92);color:var(--petrol-dark);cursor:pointer;box-shadow:0 8px 20px -12px rgba(12,35,43,.6);-webkit-tap-highlight-color:transparent;transition:background var(--mo-fast) var(--ease),color var(--mo-fast) var(--ease)}
+.im__redondo span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} /* texto só para leitor de tela */
+.im__redondo:focus-visible,.im__texto:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+[data-fav][aria-pressed=true] .ico{fill:var(--gold);stroke:var(--gold)}
+/* versão em texto (no cartão e na galeria em tela cheia) */
+.im__texto{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:44px;padding:0;border:0;background:none;color:var(--petrol-dark);font:500 var(--fs-small)/1 var(--font-body);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.im__cardacoes,.gal__acoes{display:flex;gap:var(--sp-5);border-top:1px solid var(--line);padding-top:var(--sp-2);margin-top:var(--sp-1)}
+/* "Criar alerta" (03/12/2026): na ponta direita, leva ao cadastro de comprador para receber alertas */
+.im__alerta{margin-left:auto;text-decoration:none}
+.im__cardacoes{gap:var(--sp-2)}
+.im__cardacoes .im__texto+.im__texto:not(.im__alerta){margin-left:var(--sp-1)}
+.im__cardacoes .im__texto{white-space:nowrap}
+.im__m2{font-size:var(--fs-small);color:var(--text-muted);margin-top:calc(var(--sp-2) * -1)}
+.im__h2{font:300 var(--fs-h4)/1.15 var(--font-title);letter-spacing:-.01em;margin-bottom:var(--sp-4)}
+/* descrição fechada numa altura, com degradê e "Ver descrição completa" */
+.im__desctexto{position:relative;display:grid;gap:var(--sp-3);color:var(--text-muted);line-height:1.6;max-height:none}
+.im__desctexto p{margin:0}
+.im__desctexto ul{margin:0;padding-left:1.2em;list-style:disc;display:grid;gap:var(--sp-1)}
+.im__desctexto.is-cortada{max-height:220px;overflow:hidden}
+.im__desctexto.is-cortada::after{content:"";position:absolute;inset:auto 0 0;height:72px;background:linear-gradient(rgba(243,240,233,0),var(--cream))}
+.im__desctexto:not(.is-aberta):not(.is-cortada){max-height:220px;overflow:hidden} /* antes do JS medir */
+.im__descmais{margin-top:var(--sp-3);min-height:44px;padding:0;border:0;background:none;color:var(--petrol);font:500 var(--fs-body)/1 var(--font-body);text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+.im__descmais[hidden]{display:none}
+.im__descbloco,.im__itensbloco{margin-top:var(--sp-6)}
+/* itens com ícones */
+.im__abas{display:inline-flex;gap:4px;padding:4px;margin-bottom:var(--sp-5);border:1px solid var(--line);border-radius:999px;background:#fff}
+.im__abas button{min-height:40px;padding:0 var(--sp-5);border:0;border-radius:999px;background:none;color:var(--text-muted);font:500 var(--fs-small)/1 var(--font-body);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background var(--mo-fast) var(--ease),color var(--mo-fast) var(--ease)}
+.im__abas button[aria-selected=true]{background:var(--petrol-dark);color:var(--cream)}
+.im__abas button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.im__abapainel[hidden]{display:none}
+.im__planta{margin-top:var(--sp-6)}
+.im__planta a{display:block;border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;background:#fff}
+.im__planta img{width:100%;height:auto;display:block}
+.im__planta .im__nota{margin-top:var(--sp-2)}
+.im__itens{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3) var(--sp-4)}
+.im__itens li{display:flex;align-items:center;gap:var(--sp-3);font-size:var(--fs-body);min-width:0}
+.im__itens .ico{width:36px;height:36px;padding:8px;border-radius:50%;background:var(--cream-2);color:var(--petrol);stroke-width:1.3}
+/* FAQ do imóvel: uma coluna dentro da coluna de texto */
+.im__faq{margin-top:var(--sp-7)}
+.im__faq .faq__in{grid-template-columns:1fr;gap:var(--sp-4)}
+.im__faq .faq__cab{position:static}
+.im__faq .faq__cab .im__h2{margin-bottom:0}
+/* carrossel de parecidos */
+.im__parecidos{margin-top:var(--sp-8)}
+.im__parcab{display:flex;align-items:end;justify-content:space-between;gap:var(--sp-4);margin-bottom:var(--sp-5)}
+.im__parcab .im__h2{margin:0;font-size:var(--fs-h3);font-style:italic;line-height:1.05}
+.im__parsetas{display:none;gap:var(--sp-2)}
+.im__parsetas .im__redondo{background:#fff;border:1px solid var(--line);box-shadow:none}
+.im__partrilho{list-style:none;margin:0 calc(var(--gutter) * -1);padding:0 var(--gutter) var(--sp-2);display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:var(--sp-4);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);scrollbar-width:none;overscroll-behavior-x:contain}
+.im__partrilho::-webkit-scrollbar{display:none}
+.im__partrilho li{position:relative;scroll-snap-align:start;min-width:0} /* relative: coração no canto da foto */
+.im__partrilho a{display:grid;gap:var(--sp-1);text-decoration:none;color:inherit}
+.im__partrilho figure{margin:0 0 var(--sp-2);overflow:hidden;border-radius:18px;background:var(--cream-2)}
+.im__partrilho img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .8s var(--ease)}
+.im__partrilho b{font:400 20px/1.15 var(--font-title);font-style:italic}
+.im__parlocal{font:500 11px/1.3 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}
+.im__parinfo{font-size:var(--fs-small);color:var(--text-muted)}
+.im__parpreco{font:400 20px/1.2 var(--font-title)}
+/* faixa "Por que anunciar na SellPrime?", colada no rodapé, na mesma cor dele */
+.im__anunciar{margin-top:var(--sp-8);background:#fff;color:var(--petrol-dark);border-top:1px solid var(--line)} /* fundo branco, discreto (03/12/2026: antes era da cor do rodapé) */
+.im__anunin{display:grid;gap:var(--sp-4);padding-block:var(--sp-7);justify-items:center;text-align:center} /* centralizada (03/12/2026) */
+.im__anunin h2{font:300 var(--fs-h3)/1.05 var(--font-title);letter-spacing:-.015em}
+.im__anunin p{color:var(--text-muted);max-width:56ch;line-height:1.6}
+.im__anunin .btn{justify-self:center;margin-top:var(--sp-2)}
+.im{padding-bottom:0}
+/* menu de compartilhar (computador) */
+.comp{position:fixed;z-index:60;width:220px;padding:var(--sp-2);border:1px solid var(--line);border-radius:var(--radius-md);background:#fff;box-shadow:0 24px 48px -24px rgba(12,35,43,.5);display:grid}
+.comp button,.comp a{display:flex;align-items:center;gap:var(--sp-3);min-height:44px;padding:0 var(--sp-3);border:0;border-radius:8px;background:none;color:var(--petrol-dark);font:inherit;font-size:var(--fs-small);text-decoration:none;cursor:pointer;text-align:left}
+.comp button:focus-visible,.comp a:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+/* GALERIA EM TELA CHEIA (<dialog>, camada de cima). Celular: foto em cima (desliza com o dedo), miniaturas e a coluna
+   de informações embaixo, tudo rolando junto. Computador (900+): fotos à esquerda e coluna de 380px à direita. */
+.sem-rolar{overflow:hidden}
+.gal{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--petrol-dark);color:var(--cream);overflow-y:auto;overscroll-behavior:contain}
+.gal[open]{display:grid;grid-template-rows:auto auto}
+.gal::backdrop{background:var(--petrol-dark)}
+.gal__fotos{position:relative;display:grid;grid-template-rows:auto auto auto;min-width:0}
+.gal__topo{display:flex;align-items:center;justify-content:space-between;padding:var(--sp-2) var(--sp-3) var(--sp-2) var(--sp-4)}
+.gal__conta{font-size:var(--fs-small);color:rgba(243,240,233,.75)}
+.gal__x{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--cream);cursor:pointer}
+.gal__x:focus-visible,.gal__seta:focus-visible,.gal__miniaturas button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.gal__trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.gal__trilho::-webkit-scrollbar{display:none}
+.gal__trilho:focus{outline:none}
+.gal__foto{flex:0 0 100%;margin:0;scroll-snap-align:start;display:grid;align-content:center;justify-items:center;gap:var(--sp-2)}
+.gal__foto img{width:100%;height:auto;max-height:62svh;object-fit:contain;display:block}
+.gal__foto figcaption{font-size:var(--fs-small);color:rgba(243,240,233,.7)}
+.gal__seta{display:none;position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;place-items:center;border:0;border-radius:50%;background:rgba(243,240,233,.92);color:var(--petrol-dark);cursor:pointer}
+.gal__seta--esq{left:var(--sp-4)}.gal__seta--dir{right:var(--sp-4)}
+.gal__miniaturas{display:flex;gap:var(--sp-2);padding:var(--sp-3) var(--sp-4);overflow-x:auto;scrollbar-width:none}
+.gal__miniaturas button{flex:0 0 72px;height:54px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:none;cursor:pointer;opacity:.55;transition:opacity var(--mo-fast) var(--ease)}
+.gal__miniaturas button[aria-current=true]{opacity:1;border-color:var(--gold)}
+.gal__miniaturas img{width:100%;height:100%;object-fit:cover;display:block}
+.gal__lado{display:grid;gap:var(--sp-3);align-content:start;padding:var(--sp-5) var(--sp-4) var(--sp-6);background:var(--cream);color:var(--text)}
+.gal__lado .im__texto{color:var(--petrol-dark)}
+.gal__acoes{border-top:0;border-bottom:1px solid var(--line);padding:0 0 var(--sp-2);margin:0}
+.gal__nome{font:300 var(--fs-h4)/1.15 var(--font-title)}
+.gal__lado .im__local{margin-top:var(--sp-2)}
+.im__resumo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3) var(--sp-4);margin:var(--sp-2) 0;padding:var(--sp-4) 0;border-block:1px solid var(--line)}
+.im__resumo dt{font:500 11px/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px}
+.im__resumo dd{margin:0;font:400 20px/1.1 var(--font-title)}
+/* MAPA: botão "Ver no Maps" no canto; com mouse, o mapa do Google aparece por cima ao passar (o clique vai pro Maps) */
+.im__mapalink{position:relative;display:block;border-radius:var(--radius-lg);overflow:hidden;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.im__mapalink:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.im__gmaps{position:absolute;inset:0;opacity:0;scale:1.04;transition:opacity var(--mo-slow) var(--ease),scale var(--mo-slow) var(--ease);pointer-events:none;background:var(--cream-2)}
+.im__gmaps iframe{width:100%;height:100%;border:0;display:block;pointer-events:none}
+.im__vermaps{position:absolute;right:var(--sp-3);bottom:var(--sp-3);z-index:2;display:inline-flex;align-items:center;gap:var(--sp-2);min-height:36px;padding:0 var(--sp-4) 0 var(--sp-3);border-radius:999px;background:#fff;color:var(--petrol-dark);font-size:var(--fs-small);font-weight:500;box-shadow:0 8px 20px -10px rgba(12,35,43,.5)}
+.ico--gmaps{width:18px;height:18px;stroke:none}
+/* AGENDAR VISITA em etapas */
+.vis__barra{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);margin:calc(var(--sp-3) * -1) calc(var(--sp-2) * -1) var(--sp-2)}
+.vis__barra .vis__x{position:static}
+.vis__etapa{margin-left:auto;font-size:var(--fs-small);color:var(--text-muted)}
+.vis__voltar{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:44px;padding:0 var(--sp-2);border:0;background:none;color:var(--petrol-dark);font:500 var(--fs-small)/1 var(--font-body);cursor:pointer}
+.vis__voltar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.vis__voltar[hidden],.vis__etapa[hidden]{display:none}
+.vis .eyebrow{margin:0}
+.vis__tipos{display:grid;gap:var(--sp-3)}
+.vis__tipo{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:var(--sp-3);row-gap:2px;align-items:center;padding:var(--sp-4);border:1px solid var(--line);border-radius:var(--radius-md);background:#fff;color:var(--text);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color var(--mo-fast) var(--ease),box-shadow var(--mo-fast) var(--ease)}
+.vis__tipo svg{grid-row:1 / 3;width:40px;height:40px;padding:9px;border-radius:50%;background:var(--cream-2);fill:none;stroke:var(--petrol);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.vis__tipo b{font-weight:600;font-size:var(--fs-body)}
+.vis__tipo span{font-size:var(--fs-small);color:var(--text-muted)}
+.vis__tipo[aria-pressed=true],.vis__dia[aria-pressed=true],.vis__hora[aria-pressed=true]{border-color:var(--petrol-dark);box-shadow:0 0 0 1px var(--petrol-dark)}
+.vis__tipo[aria-pressed=true] svg{background:var(--petrol-dark);stroke:var(--cream)}
+.vis__rot{font-size:var(--fs-small);font-weight:500;margin-bottom:calc(var(--sp-2) * -1)}
+.vis__dias{display:flex;gap:var(--sp-2);overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--sp-5) * -1);padding:2px var(--sp-5)}
+.vis__dias::-webkit-scrollbar{display:none}
+.vis__dia{flex:0 0 64px;display:grid;justify-items:center;gap:2px;padding:var(--sp-2) 0;border:1px solid var(--line);border-radius:var(--radius-md);background:#fff;color:var(--text);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vis__dia span{font-size:var(--fs-micro);text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted)}
+.vis__dia b{font:400 22px/1.1 var(--font-title)}
+.vis__dia[aria-pressed=true]{background:var(--petrol-dark);color:var(--cream)}
+.vis__dia[aria-pressed=true] span{color:rgba(243,240,233,.75)}
+.vis__horas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-2)}
+.vis__hora{min-height:44px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--text);font:500 var(--fs-small)/1 var(--font-body);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vis__hora[aria-pressed=true]{background:var(--petrol-dark);color:var(--cream)}
+.vis__tipo:focus-visible,.vis__dia:focus-visible,.vis__hora:focus-visible,.vis__voltar:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.vis__seguir:disabled{opacity:.4;cursor:not-allowed}
+.vis__check{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--petrol-dark);margin-top:var(--sp-2)}
+.vis__check svg{width:30px;height:30px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vis__ok p{color:var(--text-muted);max-width:32ch}
+.vis__resumo{width:100%;margin:0;padding:var(--sp-4);border-radius:var(--radius-md);background:var(--cream-2);display:grid;gap:var(--sp-3);text-align:left}
+.vis__resumo div{display:flex;justify-content:space-between;gap:var(--sp-4)}
+.vis__resumo dt{font-size:var(--fs-small);color:var(--text-muted)}
+.vis__resumo dd{margin:0;font-size:var(--fs-small);font-weight:500;text-align:right}
+.vis__ok .btn{justify-self:stretch}
+/* AVISO DO WHATSAPP */
+.zap{width:min(400px,calc(100vw - var(--sp-5)));padding:var(--sp-6) var(--sp-5);border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--cream);color:var(--text);text-align:center;box-shadow:0 34px 60px -30px rgba(12,35,43,.6)}
+.zap[open]{display:grid;gap:var(--sp-3);justify-items:center}
+.zap::backdrop{background:rgba(12,35,43,.55)}
+.zap__logo{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#25D366}
+.zap__logo svg{width:34px;height:34px;fill:#fff}
+.zap__titulo{font:300 var(--fs-h4)/1.15 var(--font-title)}
+.zap p{color:var(--text-muted)}
+.zap .btn{margin-top:var(--sp-2);justify-self:stretch}
+/* CRIAR ALERTA (03/12/2026): o mesmo cartão do aviso do WhatsApp, com o resumo do que a pessoa quer acompanhar e um campo de
+   e-mail. Sem cadastro e sem senha (reunião de 23/11: "se pedir cadastro, eu saio fora"). */
+.ale__ico{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--petrol-dark);color:var(--gold)}
+.ale__ico .ico{width:28px;height:28px;stroke-width:1.5}
+.ale [data-ale-passo]{display:grid;gap:var(--sp-3);justify-items:center;justify-self:stretch}
+.ale [data-ale-passo][hidden]{display:none}
+.ale__busca{list-style:none;margin:0;padding:var(--sp-3) var(--sp-4);justify-self:stretch;border-radius:var(--radius-md);background:var(--cream-2);text-align:left;font-size:var(--fs-small);line-height:1.5;color:var(--text)}
+.ale__busca b{font-weight:600}
+.ale form{display:grid;gap:var(--sp-3);justify-self:stretch;text-align:left}
+.ale form .btn{margin-top:0}
+.ale .ale__nota{font-size:var(--fs-small);text-align:center}
+@media (hover:hover){
+ .im__mapalink:hover .im__gmaps.is-pronto{opacity:1;scale:1}
+ .im__mapalink:hover .im__vermaps{background:var(--petrol-dark);color:var(--cream)}
+ .btn--whats:hover{background:#1ebe5b;border-color:#1ebe5b}
+ .btn--anunciar:hover{background:var(--cream-2)}
+ .vis__tipo:hover,.vis__dia:hover,.vis__hora:hover{border-color:var(--petrol)}
+ .im__partrilho a:hover img{transform:scale(1.04)}
+ .im__foto:hover img{transform:scale(1.03)}
+ .im__abas button[aria-selected=false]:hover{color:var(--petrol-dark)}
+ .im__redondo:hover,.im__pilula:hover{background:var(--petrol-dark);color:var(--cream)}
+ .im__texto:hover span{text-decoration:underline;text-underline-offset:4px}
+ .comp button:hover,.comp a:hover{background:var(--cream-2)}
+ .gal__seta:hover{background:var(--cream)}
+ .gal__miniaturas button:hover{opacity:1}
+}
+@media (min-width:640px){.im__card .im__acoes,.im__cta .im__acoes{flex-direction:row;flex-wrap:wrap}.im__card .im__acoes .btn,.im__cta .im__acoes .btn{flex:1 1 auto}.im__ficha{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:900px){
+ /* mosaico: 1 grande à esquerda + as outras em grade à direita (3 fotos: 2 empilhadas; 5 fotos: 2x2) */
+ .im__mosaico{display:grid;gap:var(--sp-2);margin:0;padding:0;height:clamp(380px,56svh,600px);border-radius:24px;overflow:hidden;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}
+ .im__mosaico--5{grid-template-columns:2fr 1fr 1fr}
+ .im__mosaico--1{grid-template-columns:1fr;grid-template-rows:1fr}
+ .im__foto{border-radius:0;min-height:0}
+ .im__foto:first-child{grid-row:1 / -1}
+ .im__foto img{aspect-ratio:auto}
+ .im__fotobase{right:calc(var(--gutter) + var(--sp-4));bottom:var(--sp-4)}
+ .im__corpo{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}.im__cta{grid-template-columns:minmax(0,620px);padding:var(--sp-7)}}
+/* duas colunas só a partir de 1280px (em 900 a coluna de texto ficava com ~400px, apertada): informações + cartão
+   de 360px que acompanha a rolagem, com os botões um embaixo do outro */
+@media (min-width:1280px){
+ .im__grade{grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"cabeca card" "info card";column-gap:var(--sp-7);row-gap:var(--sp-6);align-items:start}
+ .im__card{position:sticky;top:calc(var(--header-h) + var(--sp-5))}
+ .im__card .im__acoes{flex-direction:column}
+}
+@media (min-width:640px){.im__cta{background:linear-gradient(90deg,rgba(243,240,233,.97) 0%,rgba(243,240,233,.9) 36%,rgba(243,240,233,.55) 50%,rgba(243,240,233,0) 66%),var(--cta-foto,url("../../img/imovel/banner-gostou.webp?v=1")) center/cover no-repeat var(--cream-2);align-content:center;min-height:320px;padding-top:var(--sp-7)}.im__itens{grid-template-columns:repeat(3,minmax(0,1fr))}.im__partrilho{grid-auto-columns:calc((100% - var(--sp-4)) / 2)}.im__fotobase .im__pilula:not(.im__todas){padding:0 var(--sp-3)}.im__fotobase .im__pilula:not(.im__todas) span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}}
+@media (min-width:900px){
+ .im__parsetas{display:flex}
+ .im__partrilho{margin:0;padding:0 0 var(--sp-2);scroll-padding-inline:0;grid-auto-columns:calc((100% - 2 * var(--sp-4)) / 3)}
+ .gal[open]{grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:100dvh;overflow:hidden}
+ .gal__fotos{grid-template-rows:auto minmax(0,1fr) auto;height:100dvh}
+ .gal__trilho{height:100%}
+ .gal__foto img{height:100%;max-height:none;min-height:0}
+ .gal__foto{grid-template-rows:minmax(0,1fr) auto;padding:0 var(--sp-8)}
+ .gal__seta{display:grid}
+ .gal__lado{overflow-y:auto;padding:var(--sp-6) var(--sp-5)}
+}
+@media (min-width:1280px){.im__partrilho{grid-auto-columns:calc((100% - 3 * var(--sp-4)) / 4)}}
+@media (prefers-reduced-motion:reduce){.im__gmaps{transition:none}.im__foto img,.im__partrilho img{transition:none}.vis .campo input,.vis .campo select{transition:none}}
