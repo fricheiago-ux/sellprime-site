@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="assets/css/site/header.css?v=12">
 <link rel="stylesheet" href="assets/css/site/lista.css?v=2">
 <link rel="stylesheet" href="assets/css/site/faixa-hist.css?v=1">
-<link rel="stylesheet" href="assets/css/site/galeria.css?v=5">
+<link rel="stylesheet" href="assets/css/site/galeria.css?v=7">
 <link rel="stylesheet" href="assets/css/site/mapa-busca.css?v=2">
 <link rel="stylesheet" href="assets/css/site/footer.css?v=13">
 <script>document.documentElement.classList.add('js')</script>
@@ -193,11 +193,21 @@
       </div>
       <div class="gal__acoes">
         <button type="button" class="fp__limpar" id="gal-limpar" hidden>Limpar filtros</button>
+        <button type="button" class="res__mbtn" id="res-mostrar" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg><span>Mostrar mapa</span></button>
         <div class="ls ls--mini" data-ls><span class="ls__rot">Ordenar</span><select name="ordem" form="filtros"><option value="">Mais relevantes</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="area">Maior metragem</option></select></div>
       </div>
     </div>
     <div class="res__grid">
-      <div class="res__mapa" id="res-mapa" aria-label="Mapa dos imóveis encontrados"></div>
+      <!-- 03/12/2026 (pedido do Iago): acima do mapa, "Ver no Maps" troca o mapa do site pelo do Google (e volta) e
+           "Fechar mapa" esconde o mapa, a lista ocupa a largura toda e aparece "Mostrar mapa" ao lado de Ordenar. -->
+      <div class="res__lado" id="res-lado">
+        <div class="res__mapabar">
+          <button type="button" class="res__mbtn" id="res-gmaps-bt" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg><span>Ver no Maps</span></button>
+          <button type="button" class="res__mbtn" id="res-fechar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Fechar mapa</span></button>
+        </div>
+        <div class="res__mapa" id="res-mapa" aria-label="Mapa dos imóveis encontrados"></div>
+        <div class="res__gmaps mapa" id="res-gmaps" hidden></div>
+      </div>
       <div class="res__lista">
         <div class="grade" id="res-grade"></div>
         <div class="res-vazio" id="res-vazio" hidden><p>Nenhum imóvel com esses filtros.</p><button type="button" class="btn btn--ghost" id="res-vazio-limpar">Limpar filtros</button></div>
@@ -268,7 +278,7 @@
 <script src="assets/js/site/mapa-busca.js?v=4" defer></script>
 <script src="assets/js/site/lista.js?v=1" defer></script>
 <script src="assets/js/site/faixa-hist.js?v=2" defer></script>
-<script src="assets/js/site/galeria.js?v=7" defer></script>
+<script src="assets/js/site/galeria.js?v=8" defer></script>
 <script src="assets/js/site/favoritos.js?v=3" defer></script>
 <script src="assets/js/site/fotos-card.js?v=1" defer></script>
 </body>

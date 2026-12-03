@@ -52,8 +52,29 @@ const cartao=(i,n)=>`<article class="cartao" style="--i:${Math.min(n,8)}" data-f
 <ul class="cartao__ficha"><li>${i.area.toLocaleString('pt-BR')} m²</li>${i.tipo==='Terreno'?'':`<li>${plural(i.quartos,'quarto','quartos')}</li><li>${i.vagas?plural(i.vagas,'vaga','vagas'):'Sem vaga'}</li>`}</ul></div></article>`;
 
 /* ---------- mapa (mapa-busca.js): criado na primeira vez ---------- */
-let mapa=null;
+let mapa=null,gLista=[],gBairro='';
+/* "Ver no Maps" (03/12/2026): o mapa do Google no lugar do mapa do site, centrado no que a busca achou
+   (um bairro, uma cidade, um estado ou o Brasil inteiro). Só carrega quando a pessoa pede. */
+const gArea=()=>{const l=gLista;if(!l.length)return['Brasil',4];
+  const um=k=>l.every(i=>i[k]===l[0][k]);
+  if(gBairro&&um('cidade'))return[gBairro+', '+l[0].cidade+', '+l[0].uf,14];
+  if(um('cidade')&&um('uf'))return[l[0].cidade+', '+l[0].uf,12];
+  if(um('uf'))return[(NOMEUF[l[0].uf]||l[0].uf)+', Brasil',7];
+  return['Brasil',4]};
+const gCaixa=$('#res-gmaps'),gBt=$('#res-gmaps-bt'),lado=$('#res-lado'),btMostrar=$('#res-mostrar');
+const gAtualiza=()=>{if(!gCaixa||gCaixa.hidden)return;const[q,z]=gArea();
+  const src='https://maps.google.com/maps?q='+encodeURIComponent(q)+'&z='+z+'&output=embed';
+  let f=gCaixa.querySelector('iframe');
+  if(!f){f=document.createElement('iframe');f.title='Mapa do Google';f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';gCaixa.appendChild(f)}
+  if(f.getAttribute('src')!==src)f.src=src};
+if(gBt&&gCaixa)gBt.addEventListener('click',()=>{const google=gBt.getAttribute('aria-pressed')!=='true';
+  gBt.setAttribute('aria-pressed',google);gBt.querySelector('span').textContent=google?'Mapa do site':'Ver no Maps';
+  gCaixa.hidden=!google;$('#res-mapa').hidden=google;gAtualiza()});
+const mapaVisivel=v=>{lado.hidden=!v;btMostrar.hidden=v;lado.closest('.res__grid').classList.toggle('is-sem-mapa',!v)};
+if(lado&&btMostrar){$('#res-fechar').addEventListener('click',()=>{mapaVisivel(false);btMostrar.focus()});
+  btMostrar.addEventListener('click',()=>{mapaVisivel(true);$('#res-fechar').focus()})}
 const mostrarMapa=async(lista,bairro)=>{
+  gLista=lista;gBairro=bairro;gAtualiza();
   if(!window.SellPrimeMapa)return;
   const g={};lista.forEach(i=>{const k=i.cidade+'|'+i.uf;g[k]=g[k]||{cidade:i.cidade,uf:i.uf,n:0};g[k].n++});
   try{if(!mapa)mapa=await SellPrimeMapa.criar($('#res-mapa'));

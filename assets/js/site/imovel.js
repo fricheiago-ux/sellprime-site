@@ -126,7 +126,7 @@ const mosaico=d.imgs.slice(0,5);
 const fotos='<div class="im__fotos wrap wrap--larga"><div class="im__mosaico im__mosaico--'+mosaico.length+'" aria-label="Fotos do imóvel">'
  +mosaico.map((s,i)=>'<button class="im__foto" type="button" data-foto="'+i+'" aria-label="Abrir as fotos em tela cheia (foto '+(i+1)+' de '+d.imgs.length+')"><img src="'+esc(s)+'" alt="'+esc(i?d.nome+', foto '+(i+1):d.nome+', '+d.cidade)+'" width="1200" height="900"'+(i?' loading="lazy" decoding="async"':' fetchpriority="high"')+'></button>').join('')
  +'</div><div class="im__fotoacoes">'+BOT_FAV('im__redondo')+'</div>'
- /* canto de baixo, à direita (03/12/2026): mapa (desce até "Onde fica"), compartilhar e fotos */
+ /* canto de baixo, à esquerda da foto principal (03/12/2026): mapa (desce até "Onde fica"), compartilhar e fotos */
  +'<div class="im__fotobase"><a class="im__pilula" href="#im-onde">'+ico('mapa')+'<span>Mapa</span></a>'+BOT_COMP('im__pilula')
  +'<button class="im__pilula im__todas" type="button" data-foto="0">'+ico('fotos')+'Ver as '+d.imgs.length+' fotos</button></div></div>';
 

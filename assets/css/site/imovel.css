@@ -73,7 +73,7 @@
 /* ---------- 03/12/2026: referências ZAP e MySide ---------- */
 .ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .ico--esq{rotate:180deg}
-.im__fotobase{position:absolute;right:calc(12% + var(--gutter) * .76 + var(--sp-3)); /* celular: dentro da 1ª foto do carrossel (88% da largura) */ bottom:var(--sp-3);display:flex;gap:var(--sp-2)}
+.im__fotobase{position:absolute;left:calc(var(--gutter) + var(--sp-3)); /* canto de baixo, à esquerda da foto principal (pedido de 03/12), alinhado com o favoritar de cima */ bottom:var(--sp-3);display:flex;gap:var(--sp-2)}
 .im__pilula{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:40px;min-width:40px;justify-content:center;padding:0 var(--sp-3);border:0;border-radius:999px;background:var(--cream);color:var(--petrol-dark);font:500 var(--fs-small)/1 var(--font-body);text-decoration:none;cursor:pointer;box-shadow:0 8px 20px -10px rgba(12,35,43,.5);-webkit-tap-highlight-color:transparent;transition:background var(--mo-fast) var(--ease),color var(--mo-fast) var(--ease)}
 .im__pilula .ico{width:16px;height:16px}
 .im__pilula:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -269,7 +269,7 @@
  .im__foto{border-radius:0;min-height:0}
  .im__foto:first-child{grid-row:1 / -1}
  .im__foto img{aspect-ratio:auto}
- .im__fotobase{right:calc(var(--gutter) + var(--sp-4));bottom:var(--sp-4)}
+ .im__fotobase{left:calc(var(--gutter) + var(--sp-4));bottom:var(--sp-4)}
  .im__corpo{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}.im__cta{grid-template-columns:minmax(0,620px);padding:var(--sp-7)}}
 /* duas colunas só a partir de 1280px (em 900 a coluna de texto ficava com ~400px, apertada): informações + cartão
    de 360px que acompanha a rolagem, com os botões um embaixo do outro */

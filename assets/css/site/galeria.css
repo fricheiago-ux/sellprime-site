@@ -102,6 +102,20 @@
 .ls--mini .ls__lista{left:auto;right:0;min-width:200px}
 .res__grid{display:grid;gap:var(--sp-5)}
 .res__mapa{height:260px}
+/* botões do mapa (03/12/2026): dentro do card, no canto de cima à direita, para o topo do mapa ficar alinhado
+   com o topo dos cartões de imóveis. O selo de contagem do mapa ("20 imóveis em 8 estados") desce para baixo deles. */
+.res__lado{position:relative;display:flex;flex-direction:column;min-width:0}
+.res__lado[hidden]{display:none}
+.res__mapabar{position:absolute;top:var(--sp-3);right:var(--sp-3);z-index:3;display:flex;justify-content:flex-end;gap:var(--sp-2)}
+.res__lado .mapa__rotulo.is-fixo{top:calc(var(--sp-3) * 2 + 40px)!important}
+.res__mbtn{box-shadow:0 6px 18px -10px rgba(12,35,43,.45);display:inline-flex;align-items:center;gap:var(--sp-2);min-height:40px;padding:0 var(--sp-4);border:1px solid var(--line);border-radius:var(--radius-pill);background:var(--cream);color:var(--petrol-dark);font:500 var(--fs-small)/1 var(--font-body);cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.res__mbtn[hidden]{display:none}
+.res__mbtn .ico{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.res__mbtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.res__mbtn[aria-pressed=true]{background:var(--petrol);border-color:var(--petrol);color:var(--cream)}
+.res__gmaps{height:260px}
+.res__gmaps[hidden],.res__mapa[hidden]{display:none}
+.res__gmaps iframe{display:block;width:100%;height:100%;border:0}
 .res-vazio{padding-block:var(--sp-7);text-align:center;color:var(--text-muted);display:grid;gap:var(--sp-4);justify-items:center}
 .res-vazio[hidden]{display:none}
 .res-vazio p{margin:0}
@@ -130,6 +144,7 @@
   .cartao:hover .cartao__foto img{transform:scale(1.04)}
   .cartao{transition:box-shadow var(--mo-base) var(--ease)}
   .cartao:hover{box-shadow:var(--shadow-soft)}
+  .res__mbtn:not([aria-pressed=true]):hover{border-color:var(--petrol)}
 }
 @media (min-width:640px){
   .grade{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -145,9 +160,14 @@
   .res__grid{grid-template-columns:minmax(0,1fr) clamp(300px,30vw,640px);align-items:start;column-gap:var(--sp-5)}
   .res__lista{grid-column:1;grid-row:1}
   /* mapa à direita, colado na borda da tela (sem margem e sem canto arredondado do lado de fora) */
-  .res__mapa.mapa{grid-column:2;grid-row:1;margin-right:calc(var(--gutter) * -1);border-right:0;border-radius:var(--radius-lg) 0 0 var(--radius-lg);position:sticky;top:calc(var(--header-h) + var(--barra-h) + var(--sp-4));height:calc(100svh - var(--header-h) - var(--barra-h) - var(--sp-4) * 2)}
+  .res__lado{grid-column:2;grid-row:1;margin-right:calc(var(--gutter) * -1);position:sticky;top:calc(var(--header-h) + var(--barra-h) + var(--sp-4));height:calc(100svh - var(--header-h) - var(--barra-h) - var(--sp-4) * 2)}
+  .res__mapabar{top:var(--sp-4);right:var(--sp-4)}
+  .res__lado .mapa__rotulo.is-fixo{top:calc(var(--sp-4) * 2 + 40px)!important}
+  .res__lado .res__mapa.mapa,.res__lado .res__gmaps{flex:1;min-height:0;height:auto;border-right:0;border-radius:var(--radius-lg) 0 0 var(--radius-lg)}
+  .res__grid.is-sem-mapa{grid-template-columns:minmax(0,1fr)}
 }
 @media (min-width:1280px){
   .res__lista .grade{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .res__grid.is-sem-mapa .res__lista .grade{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){.gav,.grade--entra .cartao{animation:none}.fp__btn,.fp__seta,.pilulas span{transition:none}}
