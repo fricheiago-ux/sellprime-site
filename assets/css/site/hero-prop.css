@@ -69,7 +69,9 @@
 /* ---------- a peça que viaja: foto em tela cheia -> visor -> cartão (posição e tamanho postos por JS) ---------- */
 .hp-voo{position:absolute;z-index:4;border-radius:0;box-shadow:0 40px 80px -40px rgba(0,0,0,.7);
   transition:left var(--dur,2.1s) var(--vai),top var(--dur,2.1s) var(--vai),width var(--dur,2.1s) var(--vai),height var(--dur,2.1s) var(--vai),border-radius var(--dur,2.1s) var(--vai)}
-.hp-voo .hp-pg__barra{height:0;transition:height 1.2s var(--vai)}
+/* a barra abre por max-height em px. Antes era "height:0 -> 7cqw": a transição de uma medida em cqw, com o próprio
+   cartão mudando de tamanho, travava em ~0,5px, e na troca pela cópia da espiral o conteúdo descia 14px de uma vez. */
+.hp-voo .hp-pg__barra{max-height:0;transition:max-height 1.2s var(--vai)}
 .hp-voo .hp-pg__foto{position:relative;height:100%;aspect-ratio:auto;background:none;overflow:hidden}
 .hp-voo .hp-pg__foto b{position:absolute;inset:0;background:url("../../img/imoveis/casa-concreto-sp/sala.webp?v=1") center/cover no-repeat;animation:respira 6s ease-out both}
 .hp-voo .hp-pg__foto::after{content:"";position:absolute;inset:0;background:rgba(8,26,32,.5);transition:opacity 1.8s ease-in-out}
@@ -78,7 +80,7 @@
 .is-2 .hp-voo{border-radius:6px}
 .is-2 .hp-voo .hp-pg__foto::after{opacity:0}
 .is-3 .hp-voo{--dur:1.75s;border-radius:var(--raio-vaga,16px)}
-.is-3 .hp-voo .hp-pg__barra{height:7cqw}
+.is-3 .hp-voo .hp-pg__barra{max-height:48px}
 .is-3 .hp-voo .hp-pg__foto{height:auto;aspect-ratio:16/10}   /* no visor a peça já é 16:10: a troca não dá salto */
 .is-3 .hp-voo .hp-pg__corpo{opacity:1}
 .is-4 .hp-voo{visibility:hidden}

@@ -12,10 +12,20 @@ const media=a=>a.reduce((s,x)=>s+x,0)/a.length;
 const vendidos=COMPARAVEIS.filter(c=>c[1]).map(c=>c[0]),avenda=COMPARAVEIS.filter(c=>!c[1]).map(c=>c[0]);
 const mV=media(vendidos),mA=media(avenda);
 const x=p=>((p-MIN)/(MAX-MIN)*100).toFixed(2)+'%';
-/* altura de cada tracinho: maior perto da média (onde há mais imóveis), com uma variação fixa para não ficar régua reta */
-const alt=(p,i)=>Math.round(38+52*Math.exp(-Math.pow((p-mV)/70000,2))+((i*37)%17)-8);
-const ordem=COMPARAVEIS.slice().sort((a,b)=>a[0]-b[0]);
-regua.insertAdjacentHTML('afterbegin',ordem.map(([p,v],i)=>'<i class="aval__t'+(v?'':' aval__t--venda')+'" style="left:'+x(p)+';--h:'+Math.max(18,Math.min(100,alt(p,i)))+'%;--i:'+i+'"></i>').join('')
+/* ONDAS (03/12/2026, pedido do Iago: "mais ondas do que barras"): duas curvas suaves mostram onde os preços se
+   concentram. Cada imóvel soma um "morrinho" em volta do seu preço; a altura da onda é quantos imóveis há ali.
+   Onda cheia = já vendidos; onda clara com contorno tracejado = à venda. */
+const LW=600,LH=200,PONTOS=56,LARG=15000;
+const onda=precos=>[...Array(PONTOS+1)].map((_,i)=>{const p=MIN+(MAX-MIN)*i/PONTOS;return precos.reduce((s,q)=>s+Math.exp(-Math.pow((p-q)/LARG,2)/2),0)});
+const oV=onda(vendidos),oA=onda(avenda),teto=Math.max(...oV,...oA)*1.12;
+const caminho=(o,fechar)=>{const pt=o.map((v,i)=>[LW*i/PONTOS,LH-LH*v/teto]);
+  let d='M'+pt[0][0].toFixed(1)+' '+pt[0][1].toFixed(1);
+  for(let i=1;i<pt.length-1;i++)d+=' Q'+pt[i][0].toFixed(1)+' '+pt[i][1].toFixed(1)+' '+((pt[i][0]+pt[i+1][0])/2).toFixed(1)+' '+((pt[i][1]+pt[i+1][1])/2).toFixed(1);
+  d+=' L'+LW+' '+pt[pt.length-1][1].toFixed(1);return fechar?d+' L'+LW+' '+LH+' L0 '+LH+' Z':d};
+regua.insertAdjacentHTML('afterbegin','<svg class="aval__ondas" viewBox="0 0 '+LW+' '+LH+'" preserveAspectRatio="none" aria-hidden="true">'
+ +'<defs><linearGradient id="aval-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#143A46" stop-opacity=".92"/><stop offset="1" stop-color="#143A46" stop-opacity=".55"/></linearGradient></defs>'
+ +'<path class="aval__onda aval__onda--v" d="'+caminho(oV,1)+'"/>'
+ +'<path class="aval__onda aval__onda--a" d="'+caminho(oA,1)+'"/><path class="aval__onda aval__onda--al" d="'+caminho(oA,0)+'"/></svg>'
  +'<div class="aval__media" style="--x:'+x(mV)+'"><span>Média dos vendidos</span></div>');
 const seu=document.getElementById('aval-seu'),range=document.getElementById('aval-preco'),leitura=document.getElementById('aval-leitura');
 const set=(id,t)=>{const e=document.getElementById(id);if(e)e.innerHTML=t};
@@ -32,7 +42,7 @@ function ler(){
   range.setAttribute('aria-valuetext',brl(p));
 }
 range.addEventListener('input',ler);ler();
-/* os tracinhos sobem quando a régua aparece na tela */
+/* as ondas sobem quando o gráfico aparece na tela */
 if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){regua.classList.add('is-vista');io.disconnect()}},{threshold:.4});io.observe(regua)}
 else regua.classList.add('is-vista');
 })();

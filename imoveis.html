@@ -14,9 +14,9 @@
 <meta name="theme-color" content="#f3f0e9">
 <link rel="preload" href="assets/fonts/fraunces.woff2?v=1" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fraunces-italic.woff2?v=1" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="assets/img/marca/favicon.svg?v=1" type="image/svg+xml">
-<link rel="icon" href="assets/img/marca/favicon-32.png?v=1" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="assets/img/marca/apple-touch-icon.png?v=1">
+<link rel="icon" href="assets/img/marca/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="assets/img/marca/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/marca/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="assets/css/design-system/tokens.css?v=5">
 <link rel="stylesheet" href="assets/css/design-system/base.css?v=6">
 <link rel="stylesheet" href="assets/css/site/header.css?v=12">
@@ -172,14 +172,17 @@
   <!-- fundo escuro atrás dos cartões de filtro (celular) e da gaveta -->
   <div class="gal__fundo" id="gal-fundo" hidden></div>
 
-  <!-- GAVETA "Mais filtros": suítes, banheiros, metragem (histograma), andar e itens do condomínio -->
+  <!-- GAVETA "Mais filtros": suítes, banheiros, metragem e preço por m² (histogramas), andar, vista, itens do imóvel e do condomínio -->
   <aside class="gav" id="gaveta" role="dialog" aria-modal="true" aria-labelledby="gav-titulo" hidden>
     <header class="gav__topo"><h2 class="h4" id="gav-titulo">Mais filtros</h2><button type="button" class="gav__fechar" id="gav-fechar" aria-label="Fechar filtros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
     <div class="gav__corpo">
       <fieldset class="pilulas"><legend>Suítes</legend><div class="pilulas__ops"><label><input type="radio" name="suites" value="" form="filtros" checked><span>Tanto faz</span></label><label><input type="radio" name="suites" value="1" form="filtros"><span>1+</span></label><label><input type="radio" name="suites" value="2" form="filtros"><span>2+</span></label><label><input type="radio" name="suites" value="3" form="filtros"><span>3+</span></label><label><input type="radio" name="suites" value="4" form="filtros"><span>4+</span></label></div></fieldset>
       <fieldset class="pilulas"><legend>Banheiros</legend><div class="pilulas__ops"><label><input type="radio" name="banheiros" value="" form="filtros" checked><span>Tanto faz</span></label><label><input type="radio" name="banheiros" value="1" form="filtros"><span>1+</span></label><label><input type="radio" name="banheiros" value="2" form="filtros"><span>2+</span></label><label><input type="radio" name="banheiros" value="3" form="filtros"><span>3+</span></label><label><input type="radio" name="banheiros" value="4" form="filtros"><span>4+</span></label></div></fieldset>
       <div data-faixa="area" data-form="filtros"></div>
+      <div data-faixa="pm2" data-form="filtros"></div>
       <fieldset class="pilulas"><legend>Andar</legend><div class="pilulas__ops"><label><input type="radio" name="andar" value="" form="filtros" checked><span>Tanto faz</span></label><label><input type="radio" name="andar" value="terreo" form="filtros"><span>Térreo ou casa</span></label><label><input type="radio" name="andar" value="baixo" form="filtros"><span>1º ao 5º</span></label><label><input type="radio" name="andar" value="alto" form="filtros"><span>6º para cima</span></label></div></fieldset>
+      <fieldset class="pilulas"><legend>Vista</legend><div class="pilulas__ops"><label><input type="radio" name="vista" value="" form="filtros" checked><span>Tanto faz</span></label><label><input type="radio" name="vista" value="sim" form="filtros"><span>Com vista</span></label><label><input type="radio" name="vista" value="mar" form="filtros"><span>Vista para o mar</span></label></div></fieldset>
+      <fieldset class="gav__grupo"><legend>No imóvel</legend><div class="gav__checks"><label class="checar"><input type="checkbox" name="itens" value="varanda" form="filtros"> Varanda</label><label class="checar"><input type="checkbox" name="itens" value="churrasqueira" form="filtros"> Churrasqueira</label><label class="checar"><input type="checkbox" name="itens" value="piscina_priv" form="filtros"> Piscina privativa</label><label class="checar"><input type="checkbox" name="itens" value="jardim" form="filtros"> Jardim ou quintal</label><label class="checar"><input type="checkbox" name="itens" value="closet" form="filtros"> Closet</label><label class="checar"><input type="checkbox" name="itens" value="lavabo" form="filtros"> Lavabo</label><label class="checar"><input type="checkbox" name="itens" value="ar" form="filtros"> Ar-condicionado</label><label class="checar"><input type="checkbox" name="itens" value="armarios" form="filtros"> Armários embutidos</label><label class="checar"><input type="checkbox" name="itens" value="cozinha_int" form="filtros"> Cozinha integrada</label><label class="checar"><input type="checkbox" name="itens" value="escritorio" form="filtros"> Escritório</label></div></fieldset>
       <fieldset class="gav__grupo"><legend>Condomínio e lazer</legend><div class="gav__checks"><label class="checar"><input type="checkbox" name="cond" value="lazer" form="filtros"> Área de lazer</label><label class="checar"><input type="checkbox" name="cond" value="piscina" form="filtros"> Piscina</label><label class="checar"><input type="checkbox" name="cond" value="academia" form="filtros"> Academia</label><label class="checar"><input type="checkbox" name="cond" value="churrasqueira" form="filtros"> Churrasqueira</label><label class="checar"><input type="checkbox" name="cond" value="elevador" form="filtros"> Elevador</label><label class="checar"><input type="checkbox" name="cond" value="playground" form="filtros"> Playground</label><label class="checar"><input type="checkbox" name="cond" value="portaria" form="filtros"> Portaria 24h</label><label class="checar"><input type="checkbox" name="cond" value="salao" form="filtros"> Salão de festas</label></div></fieldset>
     </div>
     <footer class="gav__pe"><button type="button" class="fp__limpar" id="gav-limpar">Limpar</button><button type="button" class="btn" id="gav-ok">Ver imóveis</button></footer>
@@ -278,7 +281,7 @@
 <script src="assets/js/site/mapa-busca.js?v=4" defer></script>
 <script src="assets/js/site/lista.js?v=1" defer></script>
 <script src="assets/js/site/faixa-hist.js?v=2" defer></script>
-<script src="assets/js/site/galeria.js?v=8" defer></script>
+<script src="assets/js/site/galeria.js?v=9" defer></script>
 <script src="assets/js/site/favoritos.js?v=3" defer></script>
 <script src="assets/js/site/fotos-card.js?v=1" defer></script>
 </body>

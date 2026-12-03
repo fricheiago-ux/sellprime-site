@@ -12,7 +12,34 @@ const curto=n=>n>=1e6?'R$ '+(n/1e6).toLocaleString('pt-BR',{maximumFractionDigit
 const form=$('#busca');
 if(form){
   const dl=$('#busca-lugares'),NOME=(window.SellPrimeMapa&&SellPrimeMapa.NOMEUF)||{};
-  if(dl)dl.innerHTML=[...new Set(D.flatMap(i=>[i.cidade,i.bairro+', '+i.cidade,NOME[i.uf]||i.uf]))].sort((a,b)=>a.localeCompare(b,'pt-BR')).map(v=>`<option value="${esc(v)}">`).join('');
+  const LUGARES=[...new Set(D.flatMap(i=>[i.cidade,i.bairro+', '+i.cidade,NOME[i.uf]||i.uf]))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  /* Sugestões do campo "Onde" (03/12/2026, pedido do Iago): em vez da lista nativa do navegador (enorme e aberta ao
+     lado), uma lista própria, igual à dos filtros de baixo: abre ABAIXO do campo, mostra umas 5 opções e o resto
+     rola dentro dela. Filtra enquanto a pessoa digita; setas, Enter e Esc funcionam. Sem JavaScript fica o campo simples. */
+  const onde=$('#busca-onde'),caixa=onde&&onde.closest('.ls');
+  if(onde&&caixa){
+    if(dl)dl.remove();onde.removeAttribute('list');
+    const sem=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+    const ul=document.createElement('ul');ul.className='ls__lista';ul.id='busca-sugestoes';ul.hidden=true;ul.setAttribute('role','listbox');ul.setAttribute('aria-label','Sugestões de lugar');
+    caixa.appendChild(ul);
+    onde.setAttribute('role','combobox');onde.setAttribute('aria-autocomplete','list');onde.setAttribute('aria-controls',ul.id);onde.setAttribute('aria-expanded','false');
+    let ativo=-1;
+    const itens=()=>[...ul.children];
+    const fechar=()=>{ul.hidden=true;ativo=-1;onde.setAttribute('aria-expanded','false');onde.removeAttribute('aria-activedescendant')};
+    const marcar=k=>{const l=itens();if(!l.length)return;ativo=(k+l.length)%l.length;l.forEach((li,i)=>li.classList.toggle('is-ativo',i===ativo));l[ativo].scrollIntoView({block:'nearest'});onde.setAttribute('aria-activedescendant',l[ativo].id)};
+    const abrir=()=>{const q=sem(onde.value),l=LUGARES.filter(v=>!q||sem(v).includes(q));
+      if(!l.length||(l.length===1&&sem(l[0])===q)){fechar();return}
+      ul.innerHTML=l.map((v,i)=>`<li role="option" id="busca-sug-${i}">${esc(v)}</li>`).join('');ul.scrollTop=0;ativo=-1;ul.hidden=false;onde.setAttribute('aria-expanded','true')};
+    const escolher=li=>{onde.value=li.textContent;fechar()};
+    onde.addEventListener('focus',abrir);onde.addEventListener('input',abrir);
+    onde.addEventListener('keydown',e=>{
+      if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(ul.hidden)abrir();else marcar(ativo+(e.key==='ArrowDown'?1:-1))}
+      else if(e.key==='Enter'&&!ul.hidden&&ativo>=0){e.preventDefault();escolher(itens()[ativo])}
+      else if(e.key==='Escape'&&!ul.hidden){e.preventDefault();fechar()}});
+    /* mousedown (antes do blur do campo): escolhe sem o campo perder o foco */
+    ul.addEventListener('mousedown',e=>{e.preventDefault();const li=e.target.closest('li');if(li)escolher(li)});
+    onde.addEventListener('blur',()=>setTimeout(fechar,120));
+  }
   form.addEventListener('submit',()=>{[...form.elements].forEach(el=>{if(el.name&&!el.value.trim())el.disabled=true});setTimeout(()=>[...form.elements].forEach(el=>el.disabled=false),0)});
   addEventListener('pageshow',()=>[...form.elements].forEach(el=>el.disabled=false));
 }

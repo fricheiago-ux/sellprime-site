@@ -1,7 +1,7 @@
 /* GALERIA DE IMÓVEIS (imoveis.html, 02/12/2026). Lê os filtros do endereço da página (é assim que a busca da home, as
    categorias e os links chegam aqui), filtra a base, ordena, desenha os cartões e move o mapa. Qualquer mudança de
    filtro refaz a lista na hora e regrava o endereço (sem recarregar), para a busca poder ser copiada e enviada.
-   Filtros no endereço: onde, tipo, pmin, pmax, quartos, vagas, suites, banheiros, amin, amax, andar, cond (lista
+   Filtros no endereço: onde, tipo, pmin, pmax, quartos, vagas, suites, banheiros, amin, amax, m2min, m2max, andar, vista, item, cond (lista
    separada por vírgula; também aceita lazer=1 e piscina=1) e ordem (menor | maior | area).
    A SellPrime é só venda: imóveis de aluguel do banco de exemplos ficam de fora. Clicar num cartão abre a página do imóvel
    (sem popup, decisão da reunião de 23/11/2026). Dados ILUSTRATIVOS: imoveis-base.js.
@@ -30,16 +30,26 @@ const fPreco=F($('[data-faixa="preco"]'),{valores:D.map(i=>i.preco),nome:'preco'
 const fArea=F($('[data-faixa="area"]'),{valores:D.map(i=>i.area),nome:'area',rotulo:'Metragem',arred:F.arredM2,formata:F.m2});
 const faixaTxt=(g,fm)=>g.min==null?'Até '+fm(g.max):g.max==null?'A partir de '+fm(g.min):fm(g.min)+' a '+fm(g.max);
 const marcados=()=>[...E.cond].filter(c=>c.checked).map(c=>c.value);
+/* FILTROS NOVOS (03/12/2026, pedido do Iago): preço por m², vista e itens do imóvel. Os itens vêm da lista de cada
+   imóvel (SELLPRIME_ITENS, a mesma dos "Destaques" da página do imóvel); alguns nomes juntam itens parecidos. */
+const fPm2=F($('[data-faixa="pm2"]'),{valores:D.map(i=>i.preco/i.area),nome:'pm2',rotulo:'Preço por m²',arred:v=>v<1000?Math.round(v/50)*50:Math.round(v/100)*100,formata:v=>'R$ '+Math.round(v).toLocaleString('pt-BR')});
+const ITEM={varanda:['Varanda',['varanda','gourmet','terraco']],churrasqueira:['Churrasqueira',['churrasqueira']],piscina_priv:['Piscina privativa',['piscina_priv']],jardim:['Jardim ou quintal',['jardim','quintal']],closet:['Closet',['closet']],lavabo:['Lavabo',['lavabo']],ar:['Ar-condicionado',['ar']],armarios:['Armários embutidos',['armarios','marcenaria']],cozinha_int:['Cozinha integrada',['cozinha_int']],escritorio:['Escritório',['escritorio']]};
+const VISTA={sim:['Com vista',v=>!!v],mar:['Vista para o mar',v=>/\bmar\b/i.test(v||'')]};
+const itensDe=i=>((window.SELLPRIME_ITENS||{})[i.id]||{}).im||[];
+/* o campo se chama "itens" (e não "item") porque form.elements.item já é uma função do navegador */
+const itensMarcados=()=>[...E.itens].filter(c=>c.checked).map(c=>c.value);
 
 /* ---------- ler os filtros do endereço (na vitrine, não: lá o endereço é o da página do proprietário) ---------- */
 if(!VITRINE){const q=new URLSearchParams(location.search),n=k=>+q.get(k)||0;
   E.onde.value=q.get('onde')||'';
-  ['tipo','quartos','vagas','suites','banheiros','andar'].forEach(k=>{const v=q.get(k)||'';if(v&&[...E[k]].some(r=>r.value===v))E[k].value=v});
+  ['tipo','quartos','vagas','suites','banheiros','andar','vista'].forEach(k=>{const v=q.get(k)||'';if(v&&[...E[k]].some(r=>r.value===v))E[k].value=v});
   if(q.get('ordem'))E.ordem.value=q.get('ordem');
   const c=(q.get('cond')||'').split(',').filter(Boolean);if(q.get('lazer'))c.push('lazer');if(q.get('piscina'))c.push('piscina');
   [...E.cond].forEach(b=>b.checked=c.includes(b.value));
   if(n('pmin')||n('pmax'))fPreco.set(n('pmin'),n('pmax'));
   if(n('amin')||n('amax'))fArea.set(n('amin'),n('amax'));
+  if(n('m2min')||n('m2max'))fPm2.set(n('m2min'),n('m2max'));
+  const it=(q.get('item')||'').split(',').filter(Boolean);[...E.itens].forEach(b=>b.checked=it.includes(b.value));
   if(E.ordem.closest('.ls')&&E.ordem.closest('.ls')._ls)E.ordem.closest('.ls')._ls.sync();
 }
 
@@ -85,7 +95,7 @@ const mostrarMapa=async(lista,bairro)=>{
 /* ---------- filtrar, ordenar e desenhar ---------- */
 let ultMapa='';
 const buscar=()=>{
-  const p=fPreco.get(),m=fArea.get(),cond=marcados();
+  const p=fPreco.get(),m=fArea.get(),cond=marcados(),u=fPm2.get(),itens=itensMarcados(),vista=E.vista.value;
   const f={onde:norm(E.onde.value),tipo:E.tipo.value,quartos:+E.quartos.value||0,vagas:+E.vagas.value||0,suites:+E.suites.value||0,banheiros:+E.banheiros.value||0,andar:E.andar.value,ordem:E.ordem.value};
   const palavras=f.onde.split(/[\s,]+/).filter(Boolean);
   const lista=D.filter(i=>{
@@ -93,7 +103,10 @@ const buscar=()=>{
     return palavras.every(w=>alvo.includes(w))&&(!f.tipo||i.tipo===f.tipo)&&i.quartos>=f.quartos&&i.vagas>=f.vagas&&(i.suites||0)>=f.suites&&(i.banheiros||0)>=f.banheiros
       &&(p.min==null||i.preco>=p.min)&&(p.max==null||i.preco<=p.max)&&(m.min==null||i.area>=m.min)&&(m.max==null||i.area<=m.max)
       &&(!f.andar||(i.andar!=null&&ANDAR[f.andar][1](i.andar)))
-      &&cond.every(c=>c==='lazer'?i.lazer:c==='piscina'?i.piscina:(i.cond||[]).includes(c));
+      &&cond.every(c=>c==='lazer'?i.lazer:c==='piscina'?i.piscina:(i.cond||[]).includes(c))
+      &&(u.min==null||i.preco/i.area>=u.min)&&(u.max==null||i.preco/i.area<=u.max)
+      &&(!vista||VISTA[vista][1](i.vista))
+      &&itens.every(k=>ITEM[k][1].some(x=>itensDe(i).includes(x)));
   });
   if(f.ordem==='menor')lista.sort((a,b)=>a.preco-b.preco);
   else if(f.ordem==='maior')lista.sort((a,b)=>b.preco-a.preco);
@@ -102,7 +115,7 @@ const buscar=()=>{
   /* rótulos dos botões de filtro rápido e contagem do "Mais filtros" */
   const rot={valor:p.min!=null||p.max!=null?faixaTxt(p,F.reais):'',tipo:f.tipo,quartos:f.quartos?f.quartos+'+ quartos':'',vagas:f.vagas?f.vagas+'+ vagas':''};
   $$('[data-fp]').forEach(el=>{const t=rot[el.dataset.fp],s=el.querySelector('[data-fp-rot]');s.textContent=t||s.dataset.padrao;el.classList.toggle('is-ativo',!!t)});
-  const extras=(f.suites?1:0)+(f.banheiros?1:0)+(m.min!=null||m.max!=null?1:0)+(f.andar?1:0)+cond.length;
+  const extras=(f.suites?1:0)+(f.banheiros?1:0)+(m.min!=null||m.max!=null?1:0)+(f.andar?1:0)+cond.length+(u.min!=null||u.max!=null?1:0)+(vista?1:0)+itens.length;
   const badge=$('#gal-mais-conta');badge.hidden=!extras;badge.textContent=extras;
 
   /* filtros aplicados */
@@ -112,6 +125,9 @@ const buscar=()=>{
   if(f.suites)c.push(f.suites+'+ suítes');if(f.banheiros)c.push(f.banheiros+'+ banheiros');
   if(m.min!=null||m.max!=null)c.push(faixaTxt(m,F.m2));
   if(f.andar)c.push(ANDAR[f.andar][0]);
+  if(u.min!=null||u.max!=null)c.push(faixaTxt(u,v=>'R$ '+Math.round(v).toLocaleString('pt-BR'))+' por m²');
+  if(vista)c.push(VISTA[vista][0]);
+  itens.forEach(k=>c.push(ITEM[k][0]));
   cond.forEach(k=>c.push(COND[k]));
   chips.innerHTML=c.map(t=>`<li class="chip">${esc(t)}</li>`).join('');
   btLimpar.hidden=!c.length;
@@ -129,10 +145,12 @@ const buscar=()=>{
   /* endereço da página */
   const q=new URLSearchParams();
   if(E.onde.value.trim())q.set('onde',E.onde.value.trim());
-  ['tipo','quartos','vagas','suites','banheiros','andar','ordem'].forEach(k=>{if(E[k].value)q.set(k,E[k].value)});
+  ['tipo','quartos','vagas','suites','banheiros','andar','vista','ordem'].forEach(k=>{if(E[k].value)q.set(k,E[k].value)});
   if(p.min!=null)q.set('pmin',p.min);if(p.max!=null)q.set('pmax',p.max);
   if(m.min!=null)q.set('amin',m.min);if(m.max!=null)q.set('amax',m.max);
   if(cond.length)q.set('cond',cond.join(','));
+  if(u.min!=null)q.set('m2min',u.min);if(u.max!=null)q.set('m2max',u.max);
+  if(itens.length)q.set('item',itens.join(','));
   const s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:''));
 };
 form.addEventListener('submit',e=>{e.preventDefault();E.onde.blur();buscar()});
@@ -168,7 +186,7 @@ fundo.addEventListener('click',()=>{fecharFp();fecharGav()});
 $('#gav-limpar').addEventListener('click',()=>{
   gav.querySelectorAll('input[type="radio"]').forEach(r=>r.checked=r.value==='');
   gav.querySelectorAll('input[type="checkbox"]').forEach(c=>c.checked=false);
-  fArea.set(0,0);buscar()});
+  fArea.set(0,0);fPm2.set(0,0);buscar()});
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(aberto){const b=aberto.querySelector('.fp__btn');fecharFp();b.focus({preventScroll:true})}else fecharGav()});
 /* foco preso dentro da gaveta enquanto ela está aberta */
 gav.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[...gav.querySelectorAll('button,input,select')].filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;
